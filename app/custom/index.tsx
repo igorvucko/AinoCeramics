@@ -10,7 +10,7 @@ export const metadata = {
 export default function CustomPage() {
   return (
     <>
-      <Header solid />
+      <Header  />
       <main className="bg-ivory">
         {/* Hero — tekst na ivory pozadini, bez slike */}
         <section className="max-w-6xl mx-auto px-5 md:px-6 pt-32 md:pt-44 pb-16 md:pb-24">

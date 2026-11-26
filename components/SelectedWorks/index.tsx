@@ -1,7 +1,8 @@
 import Link from "next/link"
+import type { ShopifyProductEdge } from "@/types/shopify/page"
 
 interface SelectedWorksProps {
-  products: any[]
+  products: ShopifyProductEdge[]
 }
 
 export default function SelectedWorks({ products }: SelectedWorksProps) {
@@ -43,7 +44,9 @@ export default function SelectedWorks({ products }: SelectedWorksProps) {
           {/* Right: 3 product images */}
           <div className="lg:col-span-8">
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-6">
-              {products.slice(0, 3).map(({ node }: any, index: number) => (
+              
+              {/* Ovdje je ključna promjena: products je lista, a unutra je node */}
+              {products.slice(0, 3).map(({ node }) => (
                 <Link
                   key={node.id}
                   href={`/products/${node.handle}`}
@@ -59,10 +62,9 @@ export default function SelectedWorks({ products }: SelectedWorksProps) {
                     )}
                   </div>
                   <div className="mt-5">
+                    {/* Umjesto fiksnog teksta, prikazujemo stvarni naslov proizvoda */}
                     <p className="text-[10px] uppercase tracking-[0.25em] text-ink mb-1">
-                      {index === 0 && "Vase 01"}
-                      {index === 1 && "Vase 02"}
-                      {index === 2 && "Bowl 01"}
+                      {node.title}
                     </p>
                     <p className="text-[11px] text-stone">
                       Stoneware / 2025
@@ -70,6 +72,7 @@ export default function SelectedWorks({ products }: SelectedWorksProps) {
                   </div>
                 </Link>
               ))}
+
             </div>
 
             {/* Bottom: arrows */}

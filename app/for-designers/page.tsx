@@ -12,43 +12,48 @@ export default function ForDesignersPage() {
     <>
       <Header />
       <main className="bg-ivory">
-        {/* Hero — fiksna visina, bez min-h na mainu */}
-        <section className="relative w-full h-screen overflow-hidden">
-          {/* Background image */}
-          <div className="absolute inset-0">
-            <img
-              src="/fordesigners.png"
-              alt="Sculptural ceramic objects on a wooden table"
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-ivory/70 via-ivory/20 to-transparent" />
-             <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-ink/40 to-transparent" />
-          </div>
-
-          {/* Text */}
-          <div className="relative h-full flex items-center pt-32 pb-20">
-            <div className="max-w-7xl mx-auto px-6 w-full">
-              <div className="max-w-xl">
-                <div className="flex items-center gap-4 mb-8">
-                  <span className="w-10 h-px bg-ink/50" />
-                  <p className="text-[11px] uppercase tracking-[0.3em] text-ink/80">
-                    Trade Program
-                  </p>
-                </div>
-                <h1 className="text-ink text-4xl md:text-5xl lg:text-6xl font-light leading-[1.1] mb-8">
-                  For interior designers<br />
-                  & architects.
-                </h1>
-                <p className="text-ink/80 text-base md:text-lg leading-relaxed font-light max-w-md">
-                  AINO works with a small number of interior designers and
-                  architects on residential and hospitality projects. Members
-                  receive trade pricing, priority production slots, and direct
-                  access to the studio for custom commissions.
+        
+        {/* HERO — Split Screen */}
+        <section className="relative w-full h-screen min-h-[600px] overflow-hidden flex flex-col md:flex-row">
+          {/* Lijeva strana — Tekst */}
+          <div className="w-full md:w-1/2 h-full flex items-center justify-center px-6 md:px-12 lg:px-24 pt-32 pb-16 md:py-0 z-10">
+            <div className="max-w-xl w-full">
+              <div className="flex items-center gap-3 md:gap-4 mb-6 md:mb-8">
+                <span className="w-8 md:w-12 h-[1px] bg-taupe" />
+                <p className="text-[10px] md:text-[11px] uppercase tracking-[0.3em] text-taupe font-medium font-sans">
+                  Trade Program
                 </p>
               </div>
+
+              <h1 className="text-ink font-serif text-4xl md:text-5xl lg:text-6xl leading-[1.1] mb-6">
+                For interior designers<br />
+                & architects.
+              </h1>
+
+              <p className="text-stone font-sans text-sm md:text-base leading-relaxed mb-10 max-w-md">
+                AINO works with a small number of interior designers and
+                architects on residential and hospitality projects. Members
+                receive trade pricing, priority production slots, and direct
+                access to the studio for custom commissions.
+              </p>
             </div>
           </div>
-        </section>
+
+                   {/* Desna strana — Slika */}
+                    {/* Desna strana — Slika */}
+          <div className="w-full md:w-1/2 h-full relative min-h-[50vh] md:min-h-full overflow-hidden">
+            <img
+              src="/fordesigners34.jpg"
+              alt="Sculptural ceramic objects on a wooden table"
+              /* 
+                Vraćamo se na najčišći pristup:
+                object-cover ispunjava cijeli desni okvir.
+                Bez scale, bez paddinga. Slika je onakva kakva je.
+              */
+              className="absolute inset-0 w-full h-full object-cover object-center"
+            />
+          </div>
+          </section>
 
         {/* Three pillars */}
         <section className="border-t border-ink/10">

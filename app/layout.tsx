@@ -6,14 +6,13 @@ import PageLoader from "@/components/PageLoader"
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "500", "600"],
   variable: "--font-serif",
   display: "swap",
 })
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
   variable: "--font-sans",
   display: "swap",
 })

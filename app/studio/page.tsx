@@ -10,21 +10,21 @@ export const metadata = {
 export default function StudioPage() {
   return (
     <>
-      <Header solid />
+      <Header />
       <main className="bg-ivory">
-        {/* ==================== HERO ==================== */}
+        {/* HERO */}
         <section className="pt-32 md:pt-40 pb-20 md:pb-28">
-          <div className="max-w-350 mx-auto px-6">
+          <div className="max-w-7xl mx-auto px-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
-              {/* Left — Image with hover zoom */}
+              
+              {/* Lijeva slika */}
               <div className="lg:col-span-6 relative">
-                <div className="group relative aspect-4/5 lg:aspect-5/6 overflow-hidden">
+                <div className="group relative aspect-[4/5] lg:aspect-[5/6] overflow-hidden bg-beige">
                   <img
                     src="/studiohero.png"
                     alt="Sculptural ceramic bowl with dried botanicals"
                     className="w-full h-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105"
                   />
-                  {/* Corner label */}
                   <div className="absolute top-6 left-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                     <p className="text-[10px] uppercase tracking-[0.3em] text-ivory/90">
                       The Studio · 2025
@@ -33,10 +33,10 @@ export default function StudioPage() {
                 </div>
               </div>
 
-              {/* Right — Text */}
+              {/* Desni tekst */}
               <div className="lg:col-span-5 lg:col-start-8">
                 <div className="flex items-center gap-4 mb-8">
-                  <span className="w-10 h-px bg-ink/40" />
+                  <span className="w-10 h-px bg-taupe" />
                   <p className="text-[10px] uppercase tracking-[0.3em] text-stone">
                     The Studio
                   </p>
@@ -55,14 +55,15 @@ export default function StudioPage() {
           </div>
         </section>
 
-        {/* ==================== BIO ==================== */}
+        {/* BIO */}
         <section className="border-t border-ink/10">
-          <div className="max-w-350 mx-auto px-6 py-20 md:py-28">
+          <div className="max-w-7xl mx-auto px-6 py-20 md:py-28">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-              {/* Left — Facts */}
+              
+              {/* Lijevo — Činjenice */}
               <div className="lg:col-span-2">
                 <div className="flex items-center gap-3 mb-10">
-                  <span className="w-6 h-px bg-ink/40" />
+                  <span className="w-6 h-px bg-taupe" />
                   <p className="text-[10px] uppercase tracking-[0.3em] text-stone">
                     01 / Biography
                   </p>
@@ -81,7 +82,7 @@ export default function StudioPage() {
                 </dl>
               </div>
 
-              {/* Middle — Bio text */}
+              {/* Sredina — Bio tekst */}
               <div className="lg:col-span-6 lg:col-start-4">
                 <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-ink font-light leading-[1.15] mb-10">
                   Rooted in material,<br />
@@ -106,25 +107,20 @@ export default function StudioPage() {
                 </div>
               </div>
 
-              {/* Right — Image with overlay text + hover zoom */}
+              {/* Desno — Slika s overlay tekstom */}
               <div className="lg:col-span-3 lg:col-start-10">
-                <div className="group relative aspect-3/4 overflow-hidden">
+                <div className="group relative aspect-[3/4] overflow-hidden bg-beige">
                   <img
                     src="/tradition.png"
                     alt="Close-up of ceramic texture"
                     className="w-full h-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-linear-to-t from-ink/60 via-ink/20 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-ink/20 to-transparent" />
                   <div className="absolute top-6 left-6">
                     <p className="text-[10px] uppercase tracking-[0.3em] text-ivory/90 leading-relaxed">
                       Tradition<br />
                       meets<br />
                       experiment.
-                    </p>
-                  </div>
-                  <div className="absolute bottom-6 left-6 right-6 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
-                    <p className="text-[10px] uppercase tracking-[0.3em] text-ivory/70">
-                      Detail · Stoneware
                     </p>
                   </div>
                 </div>
@@ -133,14 +129,15 @@ export default function StudioPage() {
           </div>
         </section>
 
-        {/* ==================== MILESTONES ==================== */}
+        {/* MILESTONES */}
         <section className="border-t border-ink/10">
-          <div className="max-w-350 mx-auto px-6 py-20 md:py-28">
+          <div className="max-w-7xl mx-auto px-6 py-20 md:py-28">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-              {/* Left — Title (sticky on desktop) */}
+              
+              {/* Lijevo — Naslov (sticky) */}
               <div className="lg:col-span-3 lg:sticky lg:top-32 lg:self-start">
                 <div className="flex items-center gap-3 mb-8">
-                  <span className="w-6 h-px bg-ink/40" />
+                  <span className="w-6 h-px bg-taupe" />
                   <p className="text-[10px] uppercase tracking-[0.3em] text-stone">
                     02 / Education & Exhibitions
                   </p>
@@ -155,7 +152,7 @@ export default function StudioPage() {
                 </p>
               </div>
 
-              {/* Middle — Milestones list */}
+              {/* Sredina — Lista */}
               <div className="lg:col-span-6 lg:col-start-5">
                 <ul className="divide-y divide-ink/10">
                   <MilestoneRow year="2025" text="15th Croatian Sculpture Triennial, Museum of Contemporary Art, Zagreb" />
@@ -171,9 +168,9 @@ export default function StudioPage() {
                 </ul>
               </div>
 
-              {/* Right — Image with vertical text + hover zoom */}
+              {/* Desno — Slika */}
               <div className="lg:col-span-3 lg:col-start-11">
-                <div className="group relative aspect-4/5 overflow-hidden">
+                <div className="group relative aspect-[4/5] overflow-hidden bg-beige">
                   <img
                     src="/mileston.png"
                     alt="Sculptural ceramic vase"
@@ -190,7 +187,7 @@ export default function StudioPage() {
           </div>
         </section>
 
-        {/* ==================== CTA ==================== */}
+        {/* CTA */}
         <section className="border-t border-ink/10">
           <div className="max-w-4xl mx-auto px-6 py-24 md:py-32 text-center">
             <p className="text-[10px] uppercase tracking-[0.3em] text-stone mb-8">
@@ -215,8 +212,7 @@ export default function StudioPage() {
   )
 }
 
-/* ==================== SUB-COMPONENTE ==================== */
-
+/* SUB-COMPONENTE */
 function FactRow({ label, value }: { label: string; value: string }) {
   return (
     <div>
