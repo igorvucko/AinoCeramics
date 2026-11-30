@@ -9,19 +9,16 @@ export default function PageLoader() {
   const [visible, setVisible] = useState(true)
 
   useLayoutEffect(() => {
-    // Reset — loader je odmah vidljiv
     setLoading(true)
     setVisible(true)
 
-    // Kratka pauza, pa počinje fade-out
     const fadeTimer = setTimeout(() => {
       setLoading(false)
-    }, 600)
+    }, 1400)
 
-    // Nakon fade-outa, potpuno ukloni iz DOM-a
     const removeTimer = setTimeout(() => {
       setVisible(false)
-    }, 1100)
+    }, 1900)
 
     return () => {
       clearTimeout(fadeTimer)
@@ -33,37 +30,56 @@ export default function PageLoader() {
 
   return (
     <div
-      className={`fixed inset-0 z-[100] bg-ivory flex items-center justify-center transition-opacity duration-500 ${
-        loading ? "opacity-100" : "opacity-0 pointer-events-none"
+      className={`fixed inset-0 z-[100] flex items-center justify-center bg-ivory transition-opacity duration-500 ${
+        loading ? "opacity-100" : "pointer-events-none opacity-0"
       }`}
     >
-      <div className="flex flex-col items-center gap-8">
-        <div className="animate-spin-slow text-ink">
-          <svg
-            width="60"
-            height="72"
-            viewBox="0 0 100 120"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M35 10 C35 5, 65 5, 65 10 L68 25 C75 40, 80 55, 75 75 C70 95, 60 105, 50 110 C40 105, 30 95, 25 75 C20 55, 25 40, 32 25 Z"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              fill="none"
-            />
-            <path
-              d="M40 10 L40 5 M60 10 L60 5"
-              stroke="currentColor"
-              strokeWidth="1.5"
-            />
-          </svg>
-        </div>
+      <div className="flex flex-col items-center gap-10">
+        <svg
+          className="h-28 w-16 text-ink"
+          viewBox="0 0 100 180"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          aria-hidden="true"
+        >
+          <circle className="loader-circle loader-circle-top" cx="50" cy="32" r="13" />
+          <circle className="loader-circle loader-circle-mid" cx="50" cy="90" r="17" />
+          <circle className="loader-circle loader-circle-bot" cx="50" cy="148" r="21" />
+        </svg>
 
-        <p className="text-[10px] uppercase tracking-[0.4em] text-stone">
+        <p className="font-sans text-[10px] uppercase tracking-[0.4em] text-stone">
           AINO Studio
         </p>
       </div>
+
+      <style jsx>{`
+        .loader-circle {
+          transform-box: fill-box;
+          transform-origin: center;
+        }
+        .loader-circle-top {
+          animation: join-top 1.8s ease-in-out infinite;
+        }
+        .loader-circle-mid {
+          animation: join-mid 1.8s ease-in-out infinite;
+        }
+        .loader-circle-bot {
+          animation: join-bot 1.8s ease-in-out infinite;
+        }
+        @keyframes join-top {
+          0%, 100% { transform: translateY(0); }
+          45%, 55% { transform: translateY(48px); }
+        }
+        @keyframes join-mid {
+          0%, 100% { transform: translateY(0); }
+          45%, 55% { transform: translateY(0); }
+        }
+        @keyframes join-bot {
+          0%, 100% { transform: translateY(0); }
+          45%, 55% { transform: translateY(-48px); }
+        }
+      `}</style>
     </div>
   )
 }
