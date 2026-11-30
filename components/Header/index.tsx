@@ -12,14 +12,15 @@ const links = [
   { href: "/for-designers", label: "For Designers" },
 ]
 
-export default function Header() {
+export default function Header({ overlay = false }: { overlay?: boolean }) {
   const cart = useCart()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const quantity = cart?.totalQuantity ?? 0
+  const light = overlay && !scrolled && !menuOpen
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20)
+    const handleScroll = () => setScrolled(window.scrollY > 24)
     handleScroll()
     window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
@@ -32,49 +33,46 @@ export default function Header() {
     }
   }, [menuOpen])
 
+  const tone = light ? "text-[#F4F0E9] hover:text-white" : "text-ink hover:text-taupe"
+  const bar = light ? "bg-[#F4F0E9]" : "bg-ink"
+
   return (
     <>
       <header
         className={`fixed top-0 right-0 left-0 z-50 transition-all duration-500 ${
-          scrolled || menuOpen
-            ? "bg-ivory/92 py-4 shadow-[0_1px_0_rgba(43,38,32,0.06)] backdrop-blur-md"
-            : "bg-ivory py-6"
+          light
+            ? "bg-transparent py-6"
+            : "bg-ivory/92 py-4 shadow-[0_1px_0_rgba(43,38,32,0.06)] backdrop-blur-md"
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 md:px-6">
           <Link
             href="/"
-            className="font-serif text-xl tracking-[0.18em] text-ink transition-colors hover:text-taupe focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-taupe md:text-2xl"
+            className={`font-serif text-xl tracking-[0.18em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 md:text-2xl ${tone}`}
           >
             AINO
           </Link>
 
-          <nav className="hidden items-center gap-9 font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-ink md:flex" aria-label="Primary">
+          <nav className={`hidden items-center gap-9 font-sans text-[11px] font-medium uppercase tracking-[0.2em] md:flex ${light ? "text-[#F4F0E9]" : "text-ink"}`} aria-label="Primary">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="group relative transition-colors hover:text-taupe focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-taupe"
+                className={`group relative transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 ${tone}`}
               >
                 {link.label}
-                <span className="absolute -bottom-1 left-0 h-px w-0 bg-taupe transition-all duration-300 group-hover:w-full" />
+                <span className={`absolute -bottom-1 left-0 h-px w-0 transition-all duration-300 group-hover:w-full ${light ? "bg-[#F4F0E9]" : "bg-taupe"}`} />
               </Link>
             ))}
           </nav>
 
-          <div className="flex items-center gap-6 font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-ink">
+          <div className={`flex items-center gap-6 font-sans text-[11px] font-medium uppercase tracking-[0.2em] ${light ? "text-[#F4F0E9]" : "text-ink"}`}>
             {quantity > 0 && cart?.checkoutUrl ? (
-              <a
-                href={cart.checkoutUrl}
-                className="transition-colors hover:text-taupe focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-taupe"
-              >
+              <a href={cart.checkoutUrl} className={`transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 ${tone}`}>
                 Cart ({quantity})
               </a>
             ) : (
-              <Link
-                href="/works"
-                className="transition-colors hover:text-taupe focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-taupe"
-              >
+              <Link href="/works" className={`transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 ${tone}`}>
                 Cart (0)
               </Link>
             )}
@@ -86,8 +84,8 @@ export default function Header() {
               aria-label="Open menu"
               aria-expanded={menuOpen}
             >
-              <span className="block h-px w-full bg-ink transition-colors group-hover:bg-taupe" />
-              <span className="block h-px w-full bg-ink transition-colors group-hover:bg-taupe" />
+              <span className={`block h-px w-full transition-colors ${bar}`} />
+              <span className={`block h-px w-full transition-colors ${bar}`} />
             </button>
           </div>
         </div>

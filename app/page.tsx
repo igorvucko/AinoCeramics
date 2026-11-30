@@ -8,8 +8,8 @@ export default async function Home() {
 
   return (
     <>
-      <Header />
-      <main className="bg-ivory min-h-screen">
+      <Header overlay />
+      <main className="min-h-screen bg-ivory">
         <Hero />
         <SelectedWorks products={products} />
       </main>
