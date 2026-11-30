@@ -1,19 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  /* Colors — točno kao na referentnoj slici */
-  --color-ivory: #FAF7F2; /* topla krem pozadina */
-  --color-beige: #EDE6DA; /* bež za sekcije */
-  --color-taupe: #A89880; /* taupe akcent */
-  --color-stone: #7A6F65; /* sivkasto smeđa za body tekst */
-  --color-ink: #2B2620; /* tamno smeđa/ink za naslove i tamnu traku */
+  --color-ivory: #FAF7F2;
+  --color-beige: #EDE6DA;
+  --color-taupe: #A89880;
+  --color-stone: #7A6F65;
+  --color-ink: #2B2620;
 
-  /* Typography */
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
 }
 
-/* Base */
 html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
@@ -29,36 +26,35 @@ body {
   padding: 0;
 }
 
-/* Headings — Cormorant, lagani */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-serif);
-  font-weight: 300;
-  letter-spacing: -0.01em;
-  color: var(--color-ink);
-  margin: 0;
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+    margin: 0;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.05;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.1;
+  }
 }
 
-h1 {
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  line-height: 1.05;
-}
-
-h2 {
-  font-size: clamp(2rem, 3.5vw, 3rem);
-  line-height: 1.1;
-}
-
-/* Eyebrow / uppercase labels */
 .text-eyebrow {
   font-family: var(--font-sans);
-  font-size: 0.6875rem; /* 11px */
+  font-size: 0.6875rem;
   text-transform: uppercase;
   letter-spacing: 0.3em;
   font-weight: 400;
   color: var(--color-stone);
 }
 
-/* Slow zoom za hero */
 @keyframes slowZoom {
   from { transform: scale(1); }
   to { transform: scale(1.08); }
@@ -68,13 +64,11 @@ h2 {
   animation: slowZoom 20s ease-in-out infinite alternate;
 }
 
-/* Selection */
 ::selection {
   background-color: var(--color-beige);
   color: var(--color-ink);
 }
 
-/* Buttons */
 .btn-primary {
   display: inline-block;
   background-color: var(--color-ink);
@@ -110,14 +104,9 @@ h2 {
   border-color: var(--color-ivory);
 }
 
-/* Page loader — slow rotation */
 @keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .animate-spin-slow {
