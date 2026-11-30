@@ -1,27 +1,42 @@
 import { shopifyFetch } from "@/services/shopify_client/page"
 import type { ShopifyProductEdge, ShopifyProduct } from "@/types/shopify/page"
 
+const PRODUCT_FIELDS = `
+  id
+  title
+  handle
+  description
+  variants(first: 10) {
+    edges {
+      node {
+        id
+        title
+        availableForSale
+        price {
+          amount
+          currencyCode
+        }
+      }
+    }
+  }
+`
+
+function shopifyConfigured() {
+  return Boolean(
+    process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN &&
+      process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_ACCESS_TOKEN
+  )
+}
+
 export async function getProducts(first: number = 10): Promise<ShopifyProductEdge[]> {
+  if (!shopifyConfigured()) return []
+
   const query = `
     query GetProducts($first: Int!) {
       products(first: $first) {
         edges {
           node {
-            id
-            title
-            handle
-            description
-            variants(first: 1) {
-              edges {
-                node {
-                  price {
-                    amount
-                    currencyCode
-                  }
-                  availableForSale
-                }
-              }
-            }
+            ${PRODUCT_FIELDS}
             images(first: 1) {
               edges {
                 node {
@@ -36,31 +51,24 @@ export async function getProducts(first: number = 10): Promise<ShopifyProductEdg
     }
   `
 
-  const response = await shopifyFetch({ query, variables: { first } })
-  return response.data.products.edges
+  try {
+    const response = await shopifyFetch({ query, variables: { first } })
+    return response.data?.products?.edges ?? []
+  } catch (error) {
+    console.error("Could not load products:", error)
+    return []
+  }
 }
 
-export async function getProduct(handle: string): Promise<ShopifyProduct> {
+export async function getProduct(handle: string): Promise<ShopifyProduct | null> {
+  if (!shopifyConfigured()) return null
+
   const query = `
     query GetProduct($handle: String!) {
       product(handle: $handle) {
-        id
-        title
-        handle
-        description
+        ${PRODUCT_FIELDS}
         descriptionHtml
-        variants(first: 1) {
-          edges {
-            node {
-              price {
-                amount
-                currencyCode
-              }
-              availableForSale
-            }
-          }
-        }
-        images(first: 5) {
+        images(first: 8) {
           edges {
             node {
               url
@@ -73,5 +81,5 @@ export async function getProduct(handle: string): Promise<ShopifyProduct> {
   `
 
   const response = await shopifyFetch({ query, variables: { handle } })
-  return response.data.product
+  return response.data?.product ?? null
 }

@@ -37,7 +37,7 @@ export default function AddToCart({
         disabled={!available || !variantId || pending}
         className="w-full bg-ink px-8 py-4 font-sans text-[11px] uppercase tracking-[0.22em] text-ivory transition hover:bg-taupe focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink disabled:cursor-not-allowed disabled:bg-stone/40"
       >
-        {pending ? "Opening checkout\u2026" : available ? (added ? "Added" : "Add to cart") : "Sold out"}
+        {pending ? "Opening checkout..." : available ? (added ? "Added" : "Add to cart") : "Sold out"}
       </button>
       {error && (
         <p className="mt-3 text-center text-[11px] italic text-stone" role="alert">

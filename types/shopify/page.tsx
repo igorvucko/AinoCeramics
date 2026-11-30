@@ -1,5 +1,3 @@
-
-
 export interface ShopifyPrice {
   amount: string
   currencyCode: string
@@ -24,6 +22,8 @@ export type ShopifyImageConnection = {
 }
 
 export type ShopifyVariant = {
+  id: string
+  title?: string
   price: ShopifyMoney
   availableForSale: boolean
 }
@@ -35,8 +35,6 @@ export type ShopifyVariantEdge = {
 export type ShopifyVariantConnection = {
   edges: ShopifyVariantEdge[]
 }
-
-// ---------- Product ----------
 
 export type ShopifyProduct = {
   id: string
