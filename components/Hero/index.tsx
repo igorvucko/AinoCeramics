@@ -13,6 +13,7 @@ export default function Hero() {
         alt="Sculptural ceramic vessel photographed against a dark ground"
         fill
         priority
+        quality={95}
         sizes="100vw"
         className="object-cover object-center"
       />
