@@ -8,18 +8,16 @@ export default function Hero() {
       aria-labelledby="hero-title"
       className="relative min-h-[100svh] overflow-hidden bg-black text-[#F7F3EC]"
     >
-      <div className="absolute inset-x-[8%] top-[48%] bottom-[6%] md:top-[12%] md:right-[5%] md:bottom-[8%] md:left-[40%] lg:right-[7%] lg:bottom-[9%] lg:left-[42%]">
-        <Image
-          src="/hero123.jpg"
-          alt="Sculptural ceramic vessel photographed against a dark ground"
-          fill
-          priority
-          sizes="(max-width: 768px) 84vw, 55vw"
-          className="object-contain object-center"
-        />
-      </div>
+      <Image
+        src="/hero123.jpg"
+        alt="Sculptural ceramic vessel photographed against a dark ground"
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-[center_bottom]"
+      />
 
-      <div className="relative z-10 flex min-h-[100svh] items-start px-6 pt-28 sm:px-10 md:px-14 md:pt-36 lg:px-20 lg:pt-40">
+      <div className="relative z-10 flex min-h-[100svh] items-start px-6 pt-28 sm:px-10 md:w-[46%] md:px-14 md:pt-36 lg:px-20 lg:pt-40">
         <div className="w-full max-w-[22rem] sm:max-w-[24rem]">
           <p className="mb-7 font-sans text-[10px] font-medium uppercase tracking-[0.28em] text-[#E7DFD4] sm:text-[11px]">
             Handmade in Croatia
