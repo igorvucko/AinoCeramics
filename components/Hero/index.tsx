@@ -9,7 +9,7 @@ export default function Hero() {
       className="relative min-h-[100svh] overflow-hidden bg-black text-[#F7F3EC]"
     >
       <Image
-        src="/hero-wide.jpg"
+        src="/hero123.jpg"
         alt="Sculptural ceramic vessel photographed against a dark ground"
         fill
         priority
@@ -66,4 +66,3 @@ export default function Hero() {
     </section>
   )
 }
-
