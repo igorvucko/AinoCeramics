@@ -9,12 +9,12 @@ export default function Hero() {
       className="relative min-h-[100svh] overflow-hidden bg-black text-[#F7F3EC]"
     >
       <Image
-        src="/hero123.jpg"
+        src="/hero-wide.jpg"
         alt="Sculptural ceramic vessel photographed against a dark ground"
         fill
         priority
         sizes="100vw"
-        className="object-cover object-[center_bottom]"
+        className="object-cover object-center"
       />
 
       <div className="relative z-10 flex min-h-[100svh] items-start px-6 pt-28 sm:px-10 md:w-[46%] md:px-14 md:pt-36 lg:px-20 lg:pt-40">
