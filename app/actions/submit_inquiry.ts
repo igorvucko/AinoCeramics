@@ -4,6 +4,7 @@ import { Resend } from "resend"
 import { z } from "zod"
 
 const resend = new Resend(process.env.RESEND_API_KEY)
+const STUDIO_EMAIL = "1studio.aino@gmail.com"
 
 const schema = z.object({
   name: z.string().min(2, "Please enter your full name."),
@@ -31,9 +32,9 @@ export async function submitInquiry(prevState: any, formData: FormData) {
   try {
     await resend.emails.send({
       from: "AINO Studio <onboarding@resend.dev>",
-      to: "igorhefner@gmail.com",
+      to: STUDIO_EMAIL,
       replyTo: validated.data.email,
-      subject: `Trade Inquiry — ${validated.data.name}`,
+      subject: `Inquiry — ${validated.data.name}`,
       text: `
 Name: ${validated.data.name}
 Email: ${validated.data.email}
