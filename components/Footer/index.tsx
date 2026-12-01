@@ -5,7 +5,6 @@ export default function Footer() {
 
   return (
     <footer className="relative bg-ink text-ivory overflow-hidden">
-      {/* Background texture */}
       <div className="absolute inset-0 pointer-events-none">
         <img
           src="/footer.png"
@@ -15,9 +14,7 @@ export default function Footer() {
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/40" />
       </div>
 
-      {/* Content */}
       <div className="relative">
-        {/* Newsletter */}
         <div className="border-b border-ivory/10">
           <div className="max-w-7xl mx-auto px-5 md:px-6 py-12 md:py-20">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
@@ -60,10 +57,8 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Middle — Links */}
         <div className="max-w-7xl mx-auto px-5 md:px-6 py-12 md:py-20">
           <div className="grid grid-cols-2 md:grid-cols-12 gap-8 md:gap-12">
-            {/* Brand */}
             <div className="col-span-2 md:col-span-5">
               <Link href="/" className="font-serif text-2xl md:text-3xl text-ivory tracking-wide">
                 AINO
@@ -74,7 +69,6 @@ export default function Footer() {
               </p>
             </div>
 
-            {/* Shop */}
             <div className="md:col-span-2">
               <p className="text-[10px] uppercase tracking-[0.3em] text-ivory/50 mb-4 md:mb-6">
                 Shop
@@ -86,39 +80,37 @@ export default function Footer() {
               </ul>
             </div>
 
-            {/* Studio */}
             <div className="md:col-span-2">
               <p className="text-[10px] uppercase tracking-[0.3em] text-ivory/50 mb-4 md:mb-6">
                 Studio
               </p>
               <ul className="space-y-3">
                 <li><Link href="/studio" className="text-sm text-ivory/70 hover:text-ivory transition font-light">About</Link></li>
-                <li><Link href="/studio#process" className="text-sm text-ivory/70 hover:text-ivory transition font-light">Process</Link></li>
-                <li><Link href="/journal" className="text-sm text-ivory/70 hover:text-ivory transition font-light">Journal</Link></li>
+                <li><Link href="/shipping" className="text-sm text-ivory/70 hover:text-ivory transition font-light">Shipping</Link></li>
+                <li><Link href="/contact" className="text-sm text-ivory/70 hover:text-ivory transition font-light">Contact</Link></li>
               </ul>
             </div>
 
-            {/* Connect */}
             <div className="col-span-2 md:col-span-3">
               <p className="text-[10px] uppercase tracking-[0.3em] text-ivory/50 mb-4 md:mb-6">
                 Connect
               </p>
               <ul className="space-y-3">
                 <li><Link href="/for-designers" className="text-sm text-ivory/70 hover:text-ivory transition font-light">For Designers</Link></li>
-                <li><Link href="/contact" className="text-sm text-ivory/70 hover:text-ivory transition font-light">Contact</Link></li>
-                <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-sm text-ivory/70 hover:text-ivory transition font-light">Instagram</a></li>
+                <li><Link href="/custom" className="text-sm text-ivory/70 hover:text-ivory transition font-light">Custom</Link></li>
+                <li><a href="mailto:1studio.aino@gmail.com" className="text-sm text-ivory/70 hover:text-ivory transition font-light">1studio.aino@gmail.com</a></li>
               </ul>
             </div>
           </div>
         </div>
 
-        {/* Bottom — Legal */}
         <div className="border-t border-ivory/10">
           <div className="max-w-7xl mx-auto px-5 md:px-6 py-6 md:py-8 flex flex-col md:flex-row items-center justify-between gap-3 md:gap-4">
             <p className="text-[11px] text-ivory/50 font-light">
               © {year} AINO Studio. All rights reserved.
             </p>
             <div className="flex items-center gap-6">
+              <Link href="/shipping" className="text-[11px] text-ivory/50 hover:text-ivory/80 transition font-light">Shipping</Link>
               <Link href="/privacy" className="text-[11px] text-ivory/50 hover:text-ivory/80 transition font-light">Privacy</Link>
               <Link href="/terms" className="text-[11px] text-ivory/50 hover:text-ivory/80 transition font-light">Terms</Link>
             </div>
