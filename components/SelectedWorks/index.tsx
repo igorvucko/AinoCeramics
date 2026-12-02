@@ -7,10 +7,10 @@ export default function SelectedWorks({ products }: { products: ShopifyProductEd
 
   return (
     <section className="bg-ivory">
-      <div className="mx-auto max-w-7xl px-5 py-16 md:px-6 md:py-28">
+      <div className="mx-auto max-w-6xl px-5 py-16 md:px-6 md:py-28">
         <div className="mb-12 flex items-end justify-between gap-8 md:mb-16">
           <div>
-            <p className="mb-4 text-[10px] uppercase tracking-[0.3em] text-stone">Available now</p>
+            <p className="mb-4 text-[10px] tracking-[0.3em] text-stone uppercase">Available now</p>
             <h2 className="font-serif text-3xl leading-[1.08] font-light text-ink md:text-5xl">
               In the studio
             </h2>
@@ -27,17 +27,17 @@ export default function SelectedWorks({ products }: { products: ShopifyProductEd
         {works.length === 0 ? (
           <p className="font-light text-stone">New works will appear here as they leave the kiln.</p>
         ) : (
-          <div className="grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-x-16 gap-y-14 md:grid-cols-2">
             {works.map(({ node }) => {
               const price = node.variants.edges[0]?.node.price
               return (
                 <Link key={node.id} href={`/products/${node.handle}`} className="group block">
-                  <div className="aspect-[4/5] overflow-hidden bg-beige">
+                  <div className="aspect-[4/5] bg-[#F3EFE8]">
                     {node.images.edges[0]?.node.url && (
                       <img
                         src={node.images.edges[0].node.url}
                         alt={node.images.edges[0].node.altText || node.title}
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-contain p-8 transition-transform duration-700 group-hover:scale-[1.02] md:p-12"
                       />
                     )}
                   </div>
