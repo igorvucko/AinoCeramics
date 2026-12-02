@@ -4,7 +4,7 @@ import type { ShopifyProductEdge } from "@/types/shopify/page"
 import { formatPrice } from "@/lib/utils"
 
 export default function SelectedWorks({ products }: { products: ShopifyProductEdge[] }) {
-  const works = products.slice(0, 3)
+  const works = products.filter(({ node }) => node.handle !== "ento").slice(0, 3)
 
   return (
     <section className="bg-ivory">
