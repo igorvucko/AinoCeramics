@@ -71,11 +71,7 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
               <a href={cart.checkoutUrl} className={`transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 ${tone}`}>
                 Cart ({quantity})
               </a>
-            ) : (
-              <Link href="/works" className={`transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 ${tone}`}>
-                Cart (0)
-              </Link>
-            )}
+            ) : null}
 
             <button
               type="button"
@@ -123,6 +119,11 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
                 {link.label}
               </Link>
             ))}
+            {quantity > 0 && cart?.checkoutUrl ? (
+              <a href={cart.checkoutUrl} className="font-serif text-4xl text-ink">
+                Cart ({quantity})
+              </a>
+            ) : null}
           </nav>
         </div>
       </div>
