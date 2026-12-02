@@ -14,12 +14,12 @@ export default async function WorksPage() {
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-ivory pb-24 pt-32 md:pt-40">
+      <main className="min-h-screen bg-ivory pt-32 pb-24 md:pt-40">
         <div className="mx-auto max-w-6xl px-5 md:px-6">
           <div className="mb-16 max-w-2xl md:mb-24">
-            <p className="mb-6 text-[10px] uppercase tracking-[0.3em] text-stone">The collection</p>
+            <p className="mb-6 text-[10px] tracking-[0.3em] text-stone uppercase">The collection</p>
             <h1 className="mb-6 font-serif text-4xl leading-[1.05] text-ink md:text-6xl">All works</h1>
-            <p className="max-w-md font-light leading-relaxed text-stone">
+            <p className="max-w-md leading-relaxed font-light text-stone">
               Each piece is shaped by hand in a small studio in Croatia. No two are alike.
             </p>
           </div>
@@ -27,17 +27,17 @@ export default async function WorksPage() {
           {products.length === 0 ? (
             <p className="font-light text-stone">The collection is being prepared.</p>
           ) : (
-            <div className="grid grid-cols-1 gap-x-12 gap-y-16 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-x-16 gap-y-16 md:grid-cols-2">
               {products.map(({ node }) => {
                 const price = node.variants.edges[0]?.node.price
                 return (
                   <Link key={node.id} href={`/products/${node.handle}`} className="group block">
-                    <div className="aspect-[4/5] overflow-hidden bg-beige">
+                    <div className="aspect-[4/5] bg-[#F3EFE8]">
                       {node.images.edges[0]?.node.url && (
                         <img
                           src={node.images.edges[0].node.url}
                           alt={node.images.edges[0].node.altText || node.title}
-                          className="h-full w-full object-cover"
+                          className="h-full w-full object-contain p-8 md:p-12"
                         />
                       )}
                     </div>
