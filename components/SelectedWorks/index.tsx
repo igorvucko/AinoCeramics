@@ -4,7 +4,7 @@ import type { ShopifyProductEdge } from "@/types/shopify/page"
 import { formatPrice } from "@/lib/utils"
 
 export default function SelectedWorks({ products }: { products: ShopifyProductEdge[] }) {
-  const works = products.slice(0, 2)
+  const works = products.slice(0, 3)
 
   return (
     <section className="bg-ivory">
@@ -28,7 +28,7 @@ export default function SelectedWorks({ products }: { products: ShopifyProductEd
         {works.length === 0 ? (
           <p className="text-base font-light text-stone">New works will appear here as they leave the kiln.</p>
         ) : (
-          <div className="grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-3">
             {works.map(({ node }) => {
               const variant = node.variants.edges[0]?.node
               const price = variant?.price
@@ -40,16 +40,16 @@ export default function SelectedWorks({ products }: { products: ShopifyProductEd
                       <Image
                         src={image.url}
                         alt={image.altText || node.title}
-                        width={1600}
-                        height={2000}
-                        sizes="(max-width: 768px) 100vw, 680px"
+                        width={1200}
+                        height={1500}
+                        sizes="(max-width: 768px) 100vw, 33vw"
                         className="h-auto w-full transition duration-700 ease-out group-hover:scale-[1.015]"
                         style={{ width: "100%", height: "auto" }}
                       />
                     )}
                   </div>
                   <div className="mt-5 flex items-baseline justify-between gap-4">
-                    <p className="font-serif text-[clamp(1.6rem,2vw,2.1rem)] font-light text-ink">{node.title}</p>
+                    <p className="font-serif text-2xl font-light text-ink">{node.title}</p>
                     <div className="text-right">
                       {price && (
                         <p className="text-[15px] font-light text-ink">{formatPrice(price.amount, price.currencyCode)}</p>
