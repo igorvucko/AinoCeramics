@@ -28,21 +28,23 @@ export default function SelectedWorks({ products }: { products: ShopifyProductEd
         {works.length === 0 ? (
           <p className="text-base font-light text-stone">New works will appear here as they leave the kiln.</p>
         ) : (
-          <div className="grid grid-cols-1 gap-x-12 gap-y-16 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2">
             {works.map(({ node }) => {
               const variant = node.variants.edges[0]?.node
               const price = variant?.price
               const image = node.images.edges[0]?.node
               return (
                 <Link key={node.id} href={`/products/${node.handle}`} className="group block">
-                  <div className="relative aspect-[4/5] overflow-hidden bg-[#F3EFE8]">
+                  <div className="overflow-hidden">
                     {image?.url && (
                       <Image
                         src={image.url}
                         alt={image.altText || node.title}
-                        fill
+                        width={1600}
+                        height={2000}
                         sizes="(max-width: 768px) 100vw, 680px"
-                        className="object-contain p-8 transition duration-700 ease-out group-hover:scale-[1.025] md:p-14"
+                        className="h-auto w-full transition duration-700 ease-out group-hover:scale-[1.015]"
+                        style={{ width: "100%", height: "auto" }}
                       />
                     )}
                   </div>
