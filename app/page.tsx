@@ -74,31 +74,19 @@ export default async function Home() {
           </Reveal>
         </section>
 
-        <section className="grid items-stretch bg-[#1A1714] text-ivory lg:grid-cols-2">
-          <div className="relative h-[78vh] min-h-[520px] lg:h-full lg:min-h-[760px]">
-            <Image
-              src="/fordesigners34.jpg"
-              alt="Stacked sculptural ceramic by Marija Josipović"
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-              style={{ objectFit: "cover", objectPosition: "center 46%" }}
-            />
-          </div>
-          <div className="flex items-center px-6 py-16 md:px-14 lg:px-20 lg:py-24">
-            <div className="max-w-md">
-              <p className="mb-5 text-[11px] tracking-[0.28em] text-ivory/55 uppercase">For studios</p>
-              <h2 className="font-serif text-[clamp(2.5rem,4vw,4rem)] leading-[1.05] font-light text-ivory">
-                Designers and architects.
-              </h2>
-              <p className="mt-7 text-base leading-[1.75] font-light text-ivory/75 md:text-[17px]">
-                AINO works with a small number of studios on residential and
-                hospitality projects. Write with the room, not a catalogue request.
-              </p>
-              <Link href="/for-designers" className="mt-8 inline-flex border-b border-ivory/50 pb-1 text-[12px] tracking-[0.16em] text-ivory uppercase">
-                Start a project
-              </Link>
-            </div>
+        <section className="border-t border-ink/10 bg-ink text-ivory">
+          <div className="mx-auto max-w-[1440px] px-6 py-20 md:px-8 md:py-28">
+            <p className="mb-5 text-[11px] tracking-[0.28em] text-ivory/55 uppercase">For studios</p>
+            <h2 className="max-w-xl font-serif text-[clamp(2.5rem,4vw,4rem)] leading-[1.05] font-light text-ivory">
+              Designers and architects.
+            </h2>
+            <p className="mt-7 max-w-md text-base leading-[1.75] font-light text-ivory/75 md:text-[17px]">
+              AINO works with a small number of studios on residential and
+              hospitality projects. Write with the room, not a catalogue request.
+            </p>
+            <Link href="/for-designers" className="mt-8 inline-flex border-b border-ivory/50 pb-1 text-[12px] tracking-[0.16em] text-ivory uppercase">
+              Start a project
+            </Link>
           </div>
         </section>
       </main>
