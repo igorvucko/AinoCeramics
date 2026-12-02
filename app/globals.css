@@ -113,7 +113,6 @@ body {
   animation: spin-slow 2.5s linear infinite;
 }
 
-/* Loader: three circles join and separate */
 .loader-circle {
   transform-box: fill-box;
   transform-origin: center;
@@ -144,4 +143,42 @@ body {
 @keyframes join-bot {
   0%, 100% { transform: translateY(0); }
   45%, 55% { transform: translateY(-46px); }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-copy > * {
+  animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-copy > *:nth-child(1) { animation-delay: 0.08s; }
+.hero-copy > *:nth-child(2) { animation-delay: 0.18s; }
+.hero-copy > *:nth-child(3) { animation-delay: 0.3s; }
+.hero-copy > *:nth-child(4) { animation-delay: 0.42s; }
+
+.hero-plate {
+  animation: hero-rise 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .hero-copy > *,
+  .hero-plate,
+  .loader-circle-top,
+  .loader-circle-mid,
+  .loader-circle-bot,
+  .animate-slow-zoom,
+  .animate-spin-slow {
+    animation: none;
+  }
 }
