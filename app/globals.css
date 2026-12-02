@@ -21,7 +21,8 @@ body {
   background-color: var(--color-ivory);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.7;
   margin: 0;
   padding: 0;
 }
@@ -30,28 +31,28 @@ body {
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-serif);
     font-weight: 300;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
     color: var(--color-ink);
     margin: 0;
   }
 
   h1 {
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    line-height: 1.05;
+    font-size: clamp(2.75rem, 5vw, 4.5rem);
+    line-height: 0.96;
   }
 
   h2 {
-    font-size: clamp(2rem, 3.5vw, 3rem);
-    line-height: 1.1;
+    font-size: clamp(2.15rem, 3.6vw, 3.4rem);
+    line-height: 1.08;
   }
 }
 
 .text-eyebrow {
   font-family: var(--font-sans);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.3em;
-  font-weight: 400;
+  letter-spacing: 0.22em;
+  font-weight: 500;
   color: var(--color-stone);
 }
 
@@ -74,8 +75,8 @@ body {
   background-color: var(--color-ink);
   color: var(--color-ivory);
   padding: 0.875rem 2rem;
-  font-size: 0.6875rem;
-  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   transition: all 0.3s ease;
   border: 1px solid var(--color-ink);
@@ -91,8 +92,8 @@ body {
   background-color: transparent;
   color: var(--color-ivory);
   padding: 0.875rem 2rem;
-  font-size: 0.6875rem;
-  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   border: 1px solid rgba(250, 247, 242, 0.5);
   transition: all 0.3s ease;
@@ -169,6 +170,17 @@ body {
   animation: hero-rise 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
 }
 
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 
@@ -180,5 +192,11 @@ body {
   .animate-slow-zoom,
   .animate-spin-slow {
     animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
