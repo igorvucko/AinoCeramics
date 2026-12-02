@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 import type { ShopifyProductEdge } from "@/types/shopify/page"
 import { formatPrice } from "@/lib/utils"
@@ -7,17 +8,17 @@ export default function SelectedWorks({ products }: { products: ShopifyProductEd
 
   return (
     <section className="bg-ivory">
-      <div className="mx-auto max-w-6xl px-5 py-16 md:px-6 md:py-28">
+      <div className="mx-auto max-w-[1440px] px-5 py-20 md:px-8 md:py-28">
         <div className="mb-12 flex items-end justify-between gap-8 md:mb-16">
           <div>
-            <p className="mb-4 text-[10px] tracking-[0.3em] text-stone uppercase">Available now</p>
-            <h2 className="font-serif text-3xl leading-[1.08] font-light text-ink md:text-5xl">
+            <p className="mb-4 text-[11px] tracking-[0.28em] text-stone uppercase">Available now</p>
+            <h2 className="font-serif text-[clamp(2.4rem,4vw,3.75rem)] leading-[1.05] font-light text-ink">
               In the studio
             </h2>
           </div>
           <Link
             href="/works"
-            className="group hidden items-center gap-3 text-[11px] tracking-[0.2em] text-ink uppercase transition hover:text-taupe md:inline-flex"
+            className="group hidden items-center gap-3 text-[12px] tracking-[0.16em] text-ink uppercase transition hover:text-taupe md:inline-flex"
           >
             <span className="border-b border-ink/40 pb-1 transition group-hover:border-taupe">All works</span>
             <span className="transition-transform group-hover:translate-x-1">→</span>
@@ -25,27 +26,36 @@ export default function SelectedWorks({ products }: { products: ShopifyProductEd
         </div>
 
         {works.length === 0 ? (
-          <p className="font-light text-stone">New works will appear here as they leave the kiln.</p>
+          <p className="text-base font-light text-stone">New works will appear here as they leave the kiln.</p>
         ) : (
-          <div className="grid grid-cols-1 gap-x-16 gap-y-14 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-x-12 gap-y-16 md:grid-cols-2">
             {works.map(({ node }) => {
-              const price = node.variants.edges[0]?.node.price
+              const variant = node.variants.edges[0]?.node
+              const price = variant?.price
+              const image = node.images.edges[0]?.node
               return (
                 <Link key={node.id} href={`/products/${node.handle}`} className="group block">
-                  <div className="aspect-[4/5] bg-[#F3EFE8]">
-                    {node.images.edges[0]?.node.url && (
-                      <img
-                        src={node.images.edges[0].node.url}
-                        alt={node.images.edges[0].node.altText || node.title}
-                        className="h-full w-full object-contain p-8 transition-transform duration-700 group-hover:scale-[1.02] md:p-12"
+                  <div className="relative aspect-[4/5] overflow-hidden bg-[#F3EFE8]">
+                    {image?.url && (
+                      <Image
+                        src={image.url}
+                        alt={image.altText || node.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 680px"
+                        className="object-contain p-8 transition duration-700 ease-out group-hover:scale-[1.025] md:p-14"
                       />
                     )}
                   </div>
                   <div className="mt-5 flex items-baseline justify-between gap-4">
-                    <p className="font-serif text-2xl font-light text-ink">{node.title}</p>
-                    {price && (
-                      <p className="text-sm font-light text-stone">{formatPrice(price.amount, price.currencyCode)}</p>
-                    )}
+                    <p className="font-serif text-[clamp(1.6rem,2vw,2.1rem)] font-light text-ink">{node.title}</p>
+                    <div className="text-right">
+                      {price && (
+                        <p className="text-[15px] font-light text-ink">{formatPrice(price.amount, price.currencyCode)}</p>
+                      )}
+                      <p className="mt-1 text-[11px] tracking-[0.14em] text-stone uppercase">
+                        {variant?.availableForSale ? "Available" : "Sold"}
+                      </p>
+                    </div>
                   </div>
                 </Link>
               )
@@ -55,7 +65,7 @@ export default function SelectedWorks({ products }: { products: ShopifyProductEd
 
         <Link
           href="/works"
-          className="mt-10 inline-flex items-center gap-3 text-[11px] tracking-[0.2em] text-ink uppercase md:hidden"
+          className="mt-12 inline-flex items-center gap-3 text-[12px] tracking-[0.16em] text-ink uppercase md:hidden"
         >
           <span className="border-b border-ink/40 pb-1">All works</span>
           <span>→</span>
