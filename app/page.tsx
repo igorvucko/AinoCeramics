@@ -17,17 +17,19 @@ export default async function Home() {
         <SelectedWorks products={products} />
 
         <section className="border-t border-ink/10">
-          <Reveal className="mx-auto grid max-w-[1440px] items-center gap-12 px-5 py-20 md:grid-cols-12 md:px-8 md:py-28">
-            <div className="relative aspect-[4/5] bg-[#F3EFE8] md:col-span-6">
+          <Reveal className="mx-auto grid max-w-[1440px] items-center gap-12 px-5 py-20 md:grid-cols-12 md:gap-16 md:px-8 md:py-28">
+            <div className="overflow-hidden md:col-span-7">
               <Image
                 src="/studiohero.png"
                 alt="Ceramic work photographed in the AINO studio"
-                fill
-                sizes="(max-width: 768px) 100vw, 680px"
-                className="object-contain p-8 md:p-12"
+                width={1600}
+                height={2000}
+                sizes="(max-width: 768px) 100vw, 820px"
+                className="h-auto w-full"
+                style={{ width: "100%", height: "auto" }}
               />
             </div>
-            <div className="md:col-span-5 md:col-start-8">
+            <div className="md:col-span-5">
               <p className="mb-5 text-[11px] tracking-[0.28em] text-stone uppercase">The artist</p>
               <h2 className="font-serif text-[clamp(2.5rem,4vw,4rem)] leading-[1.05] font-light text-ink">
                 Sculpture that can live in a room.
@@ -49,9 +51,9 @@ export default async function Home() {
           </Reveal>
         </section>
 
-        <section className="border-t border-ink/10 bg-ivory">
-          <Reveal className="mx-auto grid max-w-[1440px] gap-10 px-5 py-20 md:grid-cols-12 md:px-8 md:py-28">
-            <div className="md:col-span-7">
+        <section className="border-t border-ink/10">
+          <Reveal className="mx-auto grid max-w-[1440px] gap-14 px-5 py-20 md:grid-cols-12 md:px-8 md:py-28">
+            <div className="md:col-span-6">
               <p className="mb-5 text-[11px] tracking-[0.28em] text-stone uppercase">Commissions</p>
               <h2 className="max-w-xl font-serif text-[clamp(2.5rem,4vw,4rem)] leading-[1.05] font-light text-ink">
                 A piece that does not exist yet.
@@ -64,17 +66,31 @@ export default async function Home() {
                 Request a commission
               </Link>
             </div>
+            <ol className="md:col-span-5 md:col-start-8 md:pt-4">
+              <Step n="01" title="The room" text="You describe the place, the rough size, and whether the object needs to hold anything." />
+              <Step n="02" title="The agreement" text="The studio replies with a direction and a price. Nothing starts before you accept it." />
+              <Step n="03" title="The making" text="The piece is shaped and fired in Osijek." />
+            </ol>
           </Reveal>
         </section>
 
-        <section className="bg-ink text-ivory">
-          <Reveal className="mx-auto grid max-w-[1440px] gap-10 px-5 py-20 md:grid-cols-12 md:px-8 md:py-28">
-            <div className="md:col-span-6 md:col-start-7">
-              <p className="mb-5 text-[11px] tracking-[0.28em] text-ivory/50 uppercase">For studios</p>
+        <section className="grid bg-ink text-ivory lg:grid-cols-2">
+          <div className="relative min-h-[72vw] lg:min-h-[680px]">
+            <Image
+              src="/fordesigners34.jpg"
+              alt="Sculptural ceramic objects"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+            />
+          </div>
+          <Reveal className="flex items-center px-6 py-20 md:px-14 lg:px-16">
+            <div className="max-w-md">
+              <p className="mb-5 text-[11px] tracking-[0.28em] text-ivory/55 uppercase">For studios</p>
               <h2 className="font-serif text-[clamp(2.5rem,4vw,4rem)] leading-[1.05] font-light text-ivory">
                 Designers and architects.
               </h2>
-              <p className="mt-7 max-w-md text-base leading-[1.75] font-light text-ivory/70 md:text-[17px]">
+              <p className="mt-7 text-base leading-[1.75] font-light text-ivory/75 md:text-[17px]">
                 AINO works with a small number of studios on residential and
                 hospitality projects. Write with the room, not a catalogue request.
               </p>
@@ -86,5 +102,15 @@ export default async function Home() {
         </section>
       </main>
     </>
+  )
+}
+
+function Step({ n, title, text }: { n: string; title: string; text: string }) {
+  return (
+    <li className="border-t border-ink/10 py-6 first:border-t-0 first:pt-0">
+      <p className="text-[11px] tracking-[0.22em] text-stone uppercase">{n}</p>
+      <h3 className="mt-2 font-serif text-2xl font-light text-ink">{title}</h3>
+      <p className="mt-2 max-w-sm text-sm leading-relaxed font-light text-stone">{text}</p>
+    </li>
   )
 }
