@@ -17,7 +17,7 @@ export default async function Home() {
         <SelectedWorks products={products} />
 
         <section className="border-t border-ink/10">
-          <Reveal className="mx-auto grid max-w-[1440px] items-center gap-12 px-5 py-20 md:grid-cols-12 md:gap-16 md:px-8 md:py-28">
+          <Reveal className="mx-auto grid max-w-[1440px] items-center gap-12 px-5 py-16 md:grid-cols-12 md:gap-16 md:px-8 md:py-28">
             <div className="overflow-hidden md:col-span-7">
               <Image
                 src="/studiohero.png"
@@ -31,10 +31,10 @@ export default async function Home() {
             </div>
             <div className="md:col-span-5">
               <p className="mb-5 text-[11px] tracking-[0.28em] text-stone uppercase">The artist</p>
-              <h2 className="font-serif text-[clamp(2.5rem,4vw,4rem)] leading-[1.05] font-light text-ink">
+              <h2 className="font-serif text-[clamp(2.25rem,8vw,4rem)] leading-[1.05] font-light text-ink md:text-[clamp(2.5rem,4vw,4rem)]">
                 Sculpture that can live in a room.
               </h2>
-              <p className="mt-7 max-w-lg text-base leading-[1.75] font-light text-stone md:text-[17px]">
+              <p className="mt-6 max-w-lg text-base leading-[1.75] font-light text-stone md:mt-7 md:text-[17px]">
                 Marija Josipović is a sculptor based in Osijek. In 2023 she
                 graduated in Visual Arts, specialising in Sculpture, from the
                 Academy of Arts and Culture. Her objects are built from modular
@@ -52,10 +52,10 @@ export default async function Home() {
         </section>
 
         <section className="border-t border-ink/10">
-          <div className="mx-auto grid max-w-[1440px] gap-16 px-5 py-20 md:grid-cols-2 md:px-8 md:py-28">
+          <div className="mx-auto grid max-w-[1440px] gap-0 px-5 py-16 md:grid-cols-2 md:gap-16 md:px-8 md:py-28">
             <div>
               <p className="mb-5 text-[11px] tracking-[0.28em] text-stone uppercase">Commissions</p>
-              <h2 className="max-w-md font-serif text-[clamp(2.4rem,3.6vw,3.5rem)] leading-[1.05] font-light text-ink">
+              <h2 className="max-w-md font-serif text-[clamp(2.25rem,8vw,3.5rem)] leading-[1.05] font-light text-ink md:text-[clamp(2.4rem,3.6vw,3.5rem)]">
                 A piece that does not exist yet.
               </h2>
               <p className="mt-6 max-w-md text-base leading-[1.75] font-light text-stone">
@@ -65,9 +65,9 @@ export default async function Home() {
                 Request a commission
               </Link>
             </div>
-            <div className="md:border-l md:border-ink/10 md:pl-16">
+            <div className="mt-14 border-t border-ink/10 pt-14 md:mt-0 md:border-t-0 md:border-l md:border-ink/10 md:pt-0 md:pl-16">
               <p className="mb-5 text-[11px] tracking-[0.28em] text-stone uppercase">For studios</p>
-              <h2 className="max-w-md font-serif text-[clamp(2.4rem,3.6vw,3.5rem)] leading-[1.05] font-light text-ink">
+              <h2 className="max-w-md font-serif text-[clamp(2.25rem,8vw,3.5rem)] leading-[1.05] font-light text-ink md:text-[clamp(2.4rem,3.6vw,3.5rem)]">
                 Designers and architects.
               </h2>
               <p className="mt-6 max-w-md text-base leading-[1.75] font-light text-stone">
