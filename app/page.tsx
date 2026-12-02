@@ -74,17 +74,18 @@ export default async function Home() {
           </Reveal>
         </section>
 
-        <section className="grid bg-ink text-ivory lg:grid-cols-2">
-          <div className="relative min-h-[72vw] lg:min-h-[680px]">
+        <section className="grid items-stretch bg-[#1A1714] text-ivory lg:grid-cols-2">
+          <div className="relative h-[70vh] min-h-[420px] lg:h-auto lg:min-h-[620px]">
             <Image
               src="/fordesigners34.jpg"
-              alt="Sculptural ceramic objects"
+              alt="Stacked sculptural ceramic by Marija Josipović"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
+              style={{ objectFit: "cover", objectPosition: "center 30%" }}
             />
           </div>
-          <Reveal className="flex items-center px-6 py-20 md:px-14 lg:px-16">
+          <div className="flex items-center px-6 py-16 md:px-14 lg:px-20 lg:py-24">
             <div className="max-w-md">
               <p className="mb-5 text-[11px] tracking-[0.28em] text-ivory/55 uppercase">For studios</p>
               <h2 className="font-serif text-[clamp(2.5rem,4vw,4rem)] leading-[1.05] font-light text-ivory">
@@ -98,7 +99,7 @@ export default async function Home() {
                 Start a project
               </Link>
             </div>
-          </Reveal>
+          </div>
         </section>
       </main>
     </>
