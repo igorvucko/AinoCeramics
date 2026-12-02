@@ -2,9 +2,8 @@ import Header from "@/components/Header"
 import CustomInquiryForm from "@/components/CustomInquiry"
 
 export const metadata = {
-  title: "Custom Commissions — AINO Studio",
-  description:
-    "Commission a one-of-a-kind ceramic piece. Custom vases and sculptural objects made to fit your space, your palette, your story.",
+  title: "Custom",
+  description: "Ask AINO Studio about a one-of-a-kind ceramic piece.",
 }
 
 export default function CustomPage() {
@@ -12,94 +11,39 @@ export default function CustomPage() {
     <>
       <Header />
       <main className="bg-ivory">
-        <section className="max-w-6xl mx-auto px-5 md:px-6 pt-32 md:pt-44 pb-16 md:pb-24">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16">
-            <div className="md:col-span-3">
-              <div className="flex items-center gap-4 md:pt-3">
-                <span className="w-8 md:w-10 h-px bg-ink/40" />
-                <p className="text-[10px] md:text-[11px] uppercase tracking-[0.3em] text-stone">
-                  Custom Commissions
-                </p>
-              </div>
-            </div>
+        <section className="mx-auto max-w-6xl px-5 pt-32 pb-16 md:px-6 md:pt-44 md:pb-24">
+          <p className="mb-6 text-[10px] tracking-[0.3em] text-stone uppercase">Commissions</p>
+          <h1 className="mb-8 max-w-3xl font-serif text-4xl leading-[1.05] font-light text-ink md:text-6xl">
+            A piece for a specific room.
+          </h1>
+          <p className="max-w-xl text-base leading-[1.8] font-light text-stone">
+            The studio accepts a small number of commissions for private clients
+            and designers. Nothing is made until the form, size and price are
+            agreed in writing.
+          </p>
+        </section>
 
-            <div className="md:col-span-9">
-              <h1 className="text-ink text-3xl md:text-5xl lg:text-6xl font-light leading-[1.1] mb-8">
-                Objects made<br />
-                for your space.
-              </h1>
-
-              <p className="text-stone text-base md:text-lg leading-relaxed font-light max-w-xl">
-                Every now and then, a space asks for something that doesn't exist yet.
-                We work with private clients, collectors, and designers on one-of-a-kind
-                pieces. Vases, sculptural objects, and small sets, shaped to your
-                dimensions, palette, and story.
-              </p>
-            </div>
+        <section className="border-t border-ink/10">
+          <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-3 md:px-6 md:py-24">
+            <Note index="01" title="The request" text="Describe the room, the rough size, and whether the object needs to hold anything." />
+            <Note index="02" title="The proposal" text="The studio replies with a direction and a price. There is no obligation before you accept it." />
+            <Note index="03" title="The making" text="The piece is shaped and fired in Osijek. Timing is part of the proposal, not a standing promise." />
           </div>
         </section>
 
         <section className="border-t border-ink/10">
-          <div className="max-w-6xl mx-auto px-5 md:px-6 py-16 md:py-24">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-16">
-              <Pillar
-                index="01"
-                title="Conversation"
-                text="You share the idea: the space, the mood, the dimensions. We respond with thoughts, references, and a possible direction."
-              />
-              <Pillar
-                index="02"
-                title="Proposal"
-                text="We send a simple proposal: shape, glaze, size, timeline, and price. Once approved, the piece enters the studio schedule."
-              />
-              <Pillar
-                index="03"
-                title="Making"
-                text="Every piece is shaped on the wheel, fired in a small kiln, and finished by hand. You receive photos at each stage."
-              />
-            </div>
+          <div className="mx-auto max-w-6xl px-5 py-16 md:px-6 md:py-24">
+            <h2 className="mb-10 font-serif text-3xl font-light text-ink">What can be asked for</h2>
+            <ul className="max-w-2xl divide-y divide-ink/10">
+              <Item title="Sculptural vases" text="A single vessel, made to stand in a particular place." />
+              <Item title="Pairs and small groups" text="Related pieces that share a form, each still individual." />
+              <Item title="Objects without a use" text="Sculptural forms for a shelf, a niche, or a table." />
+            </ul>
           </div>
         </section>
 
         <section className="border-t border-ink/10">
-          <div className="max-w-6xl mx-auto px-5 md:px-6 py-16 md:py-24">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16">
-              <div className="md:col-span-4">
-                <p className="text-[10px] md:text-[11px] uppercase tracking-[0.3em] text-stone mb-4">
-                  What we make
-                </p>
-                <h2 className="font-serif text-2xl md:text-3xl text-ink leading-tight">
-                  A small list of<br />
-                  what is possible.
-                </h2>
-              </div>
-
-              <div className="md:col-span-8">
-                <ul className="space-y-6">
-                  <ListItem
-                    title="Sculptural vases"
-                    text="Tall, wide, narrow, uneven. Shaped to hold a specific branch or simply to stand on its own."
-                  />
-                  <ListItem
-                    title="Sets and pairs"
-                    text="Two or three pieces that share a language. For mantels, dining tables, entryways."
-                  />
-                  <ListItem
-                    title="Sculptural objects"
-                    text="Non-functional forms for shelves, niches, and quiet corners of a room."
-                  />
-                  <ListItem
-                    title="Small editions"
-                    text="For designers and hospitality projects. A series of related pieces, each slightly unique."
-                  />
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="border-t border-ink/10">
-          <div className="max-w-3xl mx-auto px-5 md:px-6 py-20 md:py-32">
+          <div className="mx-auto max-w-3xl px-5 py-20 md:px-6 md:py-28">
             <CustomInquiryForm />
           </div>
         </section>
@@ -108,33 +52,21 @@ export default function CustomPage() {
   )
 }
 
-function Pillar({
-  index,
-  title,
-  text,
-}: {
-  index: string
-  title: string
-  text: string
-}) {
+function Note({ index, title, text }: { index: string; title: string; text: string }) {
   return (
     <div>
-      <p className="text-[10px] uppercase tracking-[0.3em] text-stone mb-4">
-        {index}
-      </p>
-      <h3 className="font-serif text-xl md:text-2xl text-ink mb-4">{title}</h3>
-      <p className="text-stone text-sm leading-relaxed font-light">{text}</p>
+      <p className="mb-4 text-[10px] tracking-[0.3em] text-stone uppercase">{index}</p>
+      <h2 className="mb-4 font-serif text-2xl font-light text-ink">{title}</h2>
+      <p className="text-sm leading-relaxed font-light text-stone">{text}</p>
     </div>
   )
 }
 
-function ListItem({ title, text }: { title: string; text: string }) {
+function Item({ title, text }: { title: string; text: string }) {
   return (
-    <li className="border-t border-ink/10 pt-6">
-      <h3 className="font-serif text-xl md:text-2xl text-ink mb-2">{title}</h3>
-      <p className="text-stone text-sm leading-relaxed font-light max-w-lg">
-        {text}
-      </p>
+    <li className="py-6">
+      <h3 className="font-serif text-xl font-light text-ink">{title}</h3>
+      <p className="mt-2 text-sm leading-relaxed font-light text-stone">{text}</p>
     </li>
   )
 }
