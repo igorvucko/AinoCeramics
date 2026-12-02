@@ -1,7 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
 import type { ShopifyProductEdge } from "@/types/shopify/page"
-import { formatPrice } from "@/lib/utils"
 
 export default function SelectedWorks({ products }: { products: ShopifyProductEdge[] }) {
   const works = products.filter(({ node }) => node.handle !== "ento").slice(0, 3)
@@ -31,7 +30,6 @@ export default function SelectedWorks({ products }: { products: ShopifyProductEd
           <div className="grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-3">
             {works.map(({ node }) => {
               const variant = node.variants.edges[0]?.node
-              const price = variant?.price
               const image = node.images.edges[0]?.node
               return (
                 <Link key={node.id} href={`/products/${node.handle}`} className="group block">
@@ -50,14 +48,9 @@ export default function SelectedWorks({ products }: { products: ShopifyProductEd
                   </div>
                   <div className="mt-5 flex items-baseline justify-between gap-4">
                     <p className="font-serif text-2xl font-light text-ink">{node.title}</p>
-                    <div className="text-right">
-                      {price && (
-                        <p className="text-[15px] font-light text-ink">{formatPrice(price.amount, price.currencyCode)}</p>
-                      )}
-                      <p className="mt-1 text-[11px] tracking-[0.14em] text-stone uppercase">
-                        {variant?.availableForSale ? "Available" : "Sold"}
-                      </p>
-                    </div>
+                    <p className="text-[11px] tracking-[0.14em] text-stone uppercase">
+                      {variant?.availableForSale ? "Available" : "Sold"}
+                    </p>
                   </div>
                 </Link>
               )
