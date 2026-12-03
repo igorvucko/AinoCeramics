@@ -1,7 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
 import type { ShopifyProductEdge } from "@/types/shopify/page"
-import { formatPrice } from "@/lib/utils"
 
 const FEATURED = ["boru", "kishur", "hagane"]
 
@@ -34,7 +33,6 @@ export default function SelectedWorks({ products }: { products: ShopifyProductEd
           <div className="grid grid-cols-1 gap-y-14 lg:grid-cols-3 lg:gap-x-8">
             {works.map(({ node }) => {
               const variant = node.variants.edges[0]?.node
-              const price = variant?.price
               const image = node.images.edges[0]?.node
               return (
                 <Link key={node.id} href={`/products/${node.handle}`} className="work-card group block">
@@ -55,11 +53,6 @@ export default function SelectedWorks({ products }: { products: ShopifyProductEd
                       {variant?.availableForSale ? "Available" : "Sold"}
                     </p>
                   </div>
-                  {price && (
-                    <p className="mt-2 text-[13px] font-light text-stone">
-                      {formatPrice(price.amount, price.currencyCode)}
-                    </p>
-                  )}
                 </Link>
               )
             })}
