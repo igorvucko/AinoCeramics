@@ -5,24 +5,22 @@ export default function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative bg-[#070707] text-[#F7F3EC]">
       <div className="relative lg:min-h-[100svh]">
-        <div className="relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-[62%]">
+        <div className="relative aspect-[4/3] w-full lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[64%]">
           <Image
             src="/hero123.jpg"
             alt="Sculptural ceramic vessel, handmade by Marija Josipović"
-            width={11467}
-            height={8600}
+            fill
             priority
             quality={90}
-            sizes="(max-width: 1024px) 100vw, 62vw"
-            className="hero-plate h-auto w-full lg:h-full lg:object-cover lg:object-[center_bottom]"
-            style={{ width: "100%", height: "auto" }}
+            sizes="(max-width: 1024px) 100vw, 64vw"
+            className="hero-plate object-cover object-[center_72%] lg:object-[center_bottom]"
           />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#070707] to-transparent lg:hidden" />
-          <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-40 bg-gradient-to-r from-[#070707] to-transparent lg:block" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#070707] to-transparent lg:hidden" />
+          <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-48 bg-gradient-to-r from-[#070707] to-transparent lg:block" />
         </div>
 
         <div className="relative z-10 flex lg:min-h-[100svh] lg:items-end">
-          <div className="w-full px-5 py-12 sm:px-8 lg:w-[42%] lg:pt-28 lg:pr-10 lg:pb-24 lg:pl-[max(2rem,calc((100vw-1152px)/2))]">
+          <div className="w-full px-5 py-12 sm:px-8 lg:w-[40%] lg:pt-28 lg:pr-6 lg:pb-24 lg:pl-[max(2rem,calc((100vw-1152px)/2))]">
             <div className="hero-copy max-w-md">
               <p className="mb-5 font-sans text-[11px] font-medium tracking-[0.28em] text-[#E4D5C4] uppercase">
                 Handmade in Croatia
