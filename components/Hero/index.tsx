@@ -20,8 +20,8 @@ export default function Hero() {
         </div>
 
         <div className="relative z-10 flex lg:min-h-[100svh] lg:items-center">
-          <div className="w-full px-5 py-12 sm:px-8 lg:w-[40%] lg:py-28 lg:pr-6 lg:pl-[max(2rem,calc((100vw-1152px)/2))]">
-            <div className="hero-copy max-w-md">
+          <div className="w-full px-5 py-12 text-center sm:px-8 lg:w-[40%] lg:py-28 lg:pr-6 lg:pl-[max(2rem,calc((100vw-1152px)/2))] lg:text-left">
+            <div className="hero-copy mx-auto max-w-md lg:mx-0">
               <p className="mb-5 font-sans text-[11px] font-medium tracking-[0.28em] text-[#E4D5C4] uppercase">
                 Handmade in Croatia
               </p>
@@ -35,10 +35,10 @@ export default function Hero() {
                 <br />
                 <span className="text-[#E4D5C4] italic">form.</span>
               </h1>
-              <p className="mt-6 max-w-sm font-sans text-[15px] leading-[1.7] font-light text-[#F0E6DA] md:text-base">
+              <p className="mx-auto mt-6 max-w-sm font-sans text-[15px] leading-[1.7] font-light text-[#F0E6DA] md:text-base lg:mx-0">
                 Original ceramic works by sculptor Marija Josipović, shaped by hand in Osijek.
               </p>
-              <div className="mt-8 flex flex-col items-start gap-4">
+              <div className="mt-8 flex flex-col items-center gap-4 lg:items-start">
                 <Link
                   href="/works"
                   className="group inline-flex items-center gap-6 bg-[#F4F0E9] px-6 py-3.5 font-sans text-[11px] font-medium tracking-[0.18em] text-[#29251F] uppercase transition-colors duration-300 hover:bg-[#E4D5C4] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F4F0E9]"
