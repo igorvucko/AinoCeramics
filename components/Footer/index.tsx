@@ -5,7 +5,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-ink text-ivory">
-      <div className="mx-auto max-w-7xl px-5 py-14 md:px-6 md:py-16">
+      <div className="mx-auto max-w-[1152px] px-5 py-14 md:px-8 md:py-16">
         <div className="grid grid-cols-2 gap-10 md:grid-cols-12">
           <div className="col-span-2 md:col-span-5">
             <Link href="/" className="font-serif text-2xl tracking-[0.14em] text-ivory md:text-3xl">
