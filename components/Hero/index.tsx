@@ -3,23 +3,23 @@ import Link from "next/link"
 
 export default function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="bg-[#070707] text-[#F7F3EC]">
-      <div className="mx-auto grid min-h-[100svh] max-w-[1152px] items-center gap-8 px-5 pt-24 pb-14 sm:px-8 lg:grid-cols-[minmax(280px,0.82fr)_1.18fr] lg:gap-14 lg:py-28">
-        <div className="order-1 lg:order-2">
+    <section aria-labelledby="hero-title" className="relative bg-[#070707] text-[#F7F3EC]">
+      <div className="relative min-h-[70vw] lg:absolute lg:inset-y-0 lg:right-0 lg:min-h-0 lg:w-[56%]">
+        <div className="relative aspect-[4/3] w-full lg:absolute lg:inset-0 lg:aspect-auto lg:h-full">
           <Image
             src="/hero123.jpg"
             alt="Sculptural ceramic vessel, handmade by Marija Josipović"
-            width={2048}
-            height={1536}
+            fill
             priority
             quality={90}
-            sizes="(max-width: 1024px) 92vw, 640px"
-            className="hero-plate mx-auto h-auto w-full object-contain"
-            style={{ width: "100%", height: "auto" }}
+            sizes="(max-width: 1024px) 100vw, 56vw"
+            className="object-cover object-[center_62%] lg:object-[center_70%]"
           />
         </div>
+      </div>
 
-        <div className="hero-copy order-2 max-w-md lg:order-1">
+      <div className="relative z-10 mx-auto flex min-h-0 max-w-[1152px] items-center px-5 py-12 sm:px-8 lg:min-h-[100svh] lg:px-8 lg:py-28">
+        <div className="hero-copy max-w-md">
           <p className="mb-5 font-sans text-[11px] font-medium tracking-[0.28em] text-[#E4D5C4] uppercase">
             Handmade in Croatia
           </p>
