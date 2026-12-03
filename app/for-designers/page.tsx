@@ -12,7 +12,7 @@ export default function ForDesignersPage() {
     <>
       <Header />
       <main className="bg-ivory">
-        <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pt-32 pb-16 md:grid-cols-2 md:px-6 md:pt-40 md:pb-24">
+        <section className="mx-auto grid max-w-[1152px] items-center gap-12 px-5 pt-32 pb-16 md:grid-cols-2 md:px-8 md:pt-40 md:pb-24">
           <div>
             <p className="mb-6 text-[10px] tracking-[0.3em] text-stone uppercase">Studios</p>
             <h1 className="font-serif text-4xl leading-[1.05] font-light text-ink md:text-6xl">
@@ -24,19 +24,19 @@ export default function ForDesignersPage() {
               and the timing you have in mind.
             </p>
           </div>
-          <div className="relative aspect-[4/5] bg-[#F3EFE8]">
-            <Image
-              src="/fordesigners34.jpg"
-              alt="Sculptural ceramic objects"
-              fill
-              sizes="(max-width: 768px) 100vw, 540px"
-              className="object-contain p-8"
-            />
-          </div>
+          <Image
+            src="/fordesigners34.jpg"
+            alt="Sculptural ceramic objects"
+            width={768}
+            height={1365}
+            sizes="(max-width: 768px) 100vw, 480px"
+            className="h-auto w-full"
+            style={{ width: "100%", height: "auto" }}
+          />
         </section>
 
         <section className="border-t border-ink/10">
-          <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-3 md:px-6 md:py-24">
+          <div className="mx-auto grid max-w-[1152px] gap-12 px-5 py-16 md:grid-cols-3 md:px-8 md:py-24">
             <Note index="01" title="The project" text="Tell us the space, the number of pieces, and whether any must be made to a size." />
             <Note index="02" title="The reply" text="The studio replies by email. Nothing is reserved until it is agreed in writing." />
             <Note index="03" title="The work" text="Existing pieces can be specified, or a related form can be commissioned." />
@@ -44,11 +44,8 @@ export default function ForDesignersPage() {
         </section>
 
         <section className="border-t border-ink/10">
-          <div className="mx-auto max-w-3xl px-5 py-20 md:px-6 md:py-28">
-            <InquiryForm
-              eyebrow="Project inquiry"
-              messageLabel="The project"
-            />
+          <div className="mx-auto max-w-3xl px-5 py-20 md:px-8 md:py-28">
+            <InquiryForm eyebrow="Project inquiry" messageLabel="The project" />
           </div>
         </section>
       </main>

@@ -11,14 +11,17 @@ export default function ContactPage() {
     <>
       <Header />
       <main className="bg-ivory">
-        <section className="mx-auto max-w-3xl px-6 pb-24 pt-36 md:pb-32 md:pt-44">
-          <p className="mb-6 text-[10px] uppercase tracking-[0.3em] text-stone">The studio</p>
-          <h1 className="mb-8 max-w-xl font-serif text-4xl font-light leading-[1.05] text-ink md:text-6xl">
+        <section className="mx-auto max-w-3xl px-6 pt-36 pb-24 md:pt-44 md:pb-32">
+          <p className="mb-6 text-[10px] tracking-[0.3em] text-stone uppercase">The studio</p>
+          <h1 className="mb-8 max-w-xl font-serif text-4xl leading-[1.05] font-light text-ink md:text-6xl">
             A note is enough.
           </h1>
-          <p className="mb-16 max-w-md text-base font-light leading-relaxed text-stone">
+          <p className="mb-4 max-w-md text-base leading-relaxed font-light text-stone">
             For a piece in the collection, a commission, or a question about the work. Marija reads every message.
           </p>
+          <a href="mailto:1studio.aino@gmail.com" className="mb-16 inline-block text-sm font-light text-ink underline-offset-4 hover:underline">
+            1studio.aino@gmail.com
+          </a>
           <InquiryForm eyebrow="Write to the studio" topic="contact" />
         </section>
       </main>
