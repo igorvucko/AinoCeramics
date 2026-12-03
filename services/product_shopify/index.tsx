@@ -21,6 +21,13 @@ const PRODUCT_FIELDS = `
   }
 `
 
+const IMAGE_FIELDS = `
+  url
+  altText
+  width
+  height
+`
+
 function shopifyConfigured() {
   return Boolean(
     process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN &&
@@ -40,8 +47,7 @@ export async function getProducts(first: number = 10): Promise<ShopifyProductEdg
             images(first: 1) {
               edges {
                 node {
-                  url
-                  altText
+                  ${IMAGE_FIELDS}
                 }
               }
             }
@@ -71,8 +77,7 @@ export async function getProduct(handle: string): Promise<ShopifyProduct | null>
         images(first: 8) {
           edges {
             node {
-              url
-              altText
+              ${IMAGE_FIELDS}
             }
           }
         }

@@ -11,6 +11,8 @@ export type ShopifyMoney = {
 export type ShopifyImage = {
   url: string
   altText: string | null
+  width?: number | null
+  height?: number | null
 }
 
 export type ShopifyImageEdge = {
