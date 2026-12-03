@@ -12,12 +12,12 @@ const links = [
   { href: "/for-designers", label: "For Designers" },
 ]
 
-export default function Header({ overlay = false }: { overlay?: boolean }) {
+export default function Header({ overlay = false, solid = false }: { overlay?: boolean; solid?: boolean }) {
   const cart = useCart()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const quantity = cart?.totalQuantity ?? 0
-  const light = overlay && !scrolled && !menuOpen
+  const light = overlay && !solid && !scrolled && !menuOpen
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 24)
@@ -45,7 +45,7 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
             : "bg-ivory/92 py-4 shadow-[0_1px_0_rgba(43,38,32,0.06)] backdrop-blur-md"
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 md:px-6">
+        <div className="mx-auto flex max-w-[1152px] items-center justify-between px-5 md:px-8">
           <Link
             href="/"
             className={`font-serif text-xl tracking-[0.18em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 md:text-2xl ${tone}`}
@@ -53,7 +53,7 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
             AINO
           </Link>
 
-          <nav className={`hidden items-center gap-9 font-sans text-[11px] font-medium uppercase tracking-[0.2em] md:flex ${light ? "text-[#F4F0E9]" : "text-ink"}`} aria-label="Primary">
+          <nav className={`hidden items-center gap-8 font-sans text-[11px] font-medium uppercase tracking-[0.2em] lg:flex ${light ? "text-[#F4F0E9]" : "text-ink"}`} aria-label="Primary">
             {links.map((link) => (
               <Link
                 key={link.href}
@@ -76,7 +76,7 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              className="group flex w-6 flex-col gap-1.5 md:hidden"
+              className="group flex w-6 flex-col gap-1.5 lg:hidden"
               aria-label="Open menu"
               aria-expanded={menuOpen}
             >
@@ -89,7 +89,7 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
       </header>
 
       <div
-        className={`fixed inset-0 z-[60] bg-ivory transition-opacity duration-500 md:hidden ${
+        className={`fixed inset-0 z-[60] bg-ivory transition-opacity duration-500 lg:hidden ${
           menuOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
         }`}
         hidden={!menuOpen}
