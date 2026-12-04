@@ -1,6 +1,6 @@
 import Header from "@/components/Header"
-import InquiryForm from "@/components/InquiryForm"
 import Image from "next/image"
+import Link from "next/link"
 
 export const metadata = {
   title: "For Designers",
@@ -35,15 +35,25 @@ export default function ForDesignersPage() {
 
         <section className="border-t border-ink/10">
           <div className="mx-auto grid max-w-[1152px] gap-12 px-5 py-16 md:grid-cols-3 md:px-8 md:py-24">
-            <Note index="01" title="The project" text="Tell us the space, the number of pieces, and whether any must be made to a size." />
+            <Note index="01" title="The project" text="The space, the number of pieces, and whether any must be made to a size." />
             <Note index="02" title="The reply" text="The studio replies by email. Nothing is reserved until it is agreed in writing." />
             <Note index="03" title="The work" text="Existing pieces can be specified, or a related form can be commissioned." />
           </div>
         </section>
 
         <section className="border-t border-ink/10">
-          <div className="mx-auto max-w-3xl px-5 py-20 md:px-8 md:py-28">
-            <InquiryForm eyebrow="Project inquiry" messageLabel="The project" />
+          <div className="mx-auto max-w-3xl px-6 py-24 text-center md:py-32">
+            <p className="mb-8 text-[10px] tracking-[0.3em] text-stone uppercase">The next step</p>
+            <h2 className="mx-auto mb-10 max-w-xl font-serif text-3xl leading-tight font-light text-ink md:text-4xl">
+              One message is enough to open a project.
+            </h2>
+            <Link
+              href="/contact?topic=project"
+              className="group inline-flex items-center gap-3 text-[11px] tracking-[0.25em] text-ink uppercase transition hover:text-taupe"
+            >
+              <span className="border-b border-ink/40 pb-1 transition group-hover:border-taupe">Write to the studio</span>
+              <span className="transition-transform group-hover:translate-x-1">→</span>
+            </Link>
           </div>
         </section>
       </main>

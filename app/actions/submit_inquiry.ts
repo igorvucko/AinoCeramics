@@ -10,13 +10,21 @@ const schema = z.object({
   name: z.string().min(2, "Please enter your full name."),
   email: z.string().email("Please enter a valid email."),
   message: z.string().min(10, "Please share a few more words."),
+  topic: z.string().optional(),
 })
+
+const subjects: Record<string, string> = {
+  commission: "Commission",
+  project: "Project",
+  note: "Note",
+}
 
 export async function submitInquiry(prevState: any, formData: FormData) {
   const rawData = {
     name: formData.get("name") as string,
     email: formData.get("email") as string,
     message: formData.get("message") as string,
+    topic: (formData.get("topic") as string) || "note",
   }
 
   const validated = schema.safeParse(rawData)
@@ -29,13 +37,16 @@ export async function submitInquiry(prevState: any, formData: FormData) {
     }
   }
 
+  const topic = subjects[validated.data.topic || "note"] || "Note"
+
   try {
     await resend.emails.send({
       from: "AINO Studio <onboarding@resend.dev>",
       to: STUDIO_EMAIL,
       replyTo: validated.data.email,
-      subject: `Inquiry — ${validated.data.name}`,
+      subject: `${topic} — ${validated.data.name}`,
       text: `
+Regarding: ${topic}
 Name: ${validated.data.name}
 Email: ${validated.data.email}
 

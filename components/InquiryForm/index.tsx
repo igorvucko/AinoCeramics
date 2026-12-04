@@ -12,6 +12,7 @@ const initialState = {
 export default function InquiryForm({
   eyebrow = "Write to the studio",
   messageLabel = "Message",
+  topic = "note",
 }: {
   eyebrow?: string
   messageLabel?: string
@@ -34,6 +35,7 @@ export default function InquiryForm({
       <p className="mb-12 text-[10px] tracking-[0.3em] text-stone uppercase">{eyebrow}</p>
 
       <form action={formAction} className="space-y-12">
+        <input type="hidden" name="topic" value={topic} />
         <div className="grid grid-cols-1 gap-x-16 gap-y-12 md:grid-cols-2">
           <Field label="Name" name="name" autoComplete="name" error={state.errors?.name?.[0]} />
           <Field label="Email" name="email" type="email" autoComplete="email" error={state.errors?.email?.[0]} />

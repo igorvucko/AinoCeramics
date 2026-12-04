@@ -1,5 +1,5 @@
 import Header from "@/components/Header"
-import CustomInquiryForm from "@/components/CustomInquiry"
+import Link from "next/link"
 
 export const metadata = {
   title: "Custom",
@@ -41,8 +41,18 @@ export default function CustomPage() {
         </section>
 
         <section className="border-t border-ink/10">
-          <div className="mx-auto max-w-3xl px-5 py-20 md:px-8 md:py-28">
-            <CustomInquiryForm />
+          <div className="mx-auto max-w-3xl px-6 py-24 text-center md:py-32">
+            <p className="mb-8 text-[10px] tracking-[0.3em] text-stone uppercase">The next step</p>
+            <h2 className="mx-auto mb-10 max-w-xl font-serif text-3xl leading-tight font-light text-ink md:text-4xl">
+              Write to the studio. A short note is enough to begin.
+            </h2>
+            <Link
+              href="/contact?topic=commission"
+              className="group inline-flex items-center gap-3 text-[11px] tracking-[0.25em] text-ink uppercase transition hover:text-taupe"
+            >
+              <span className="border-b border-ink/40 pb-1 transition group-hover:border-taupe">Request a commission</span>
+              <span className="transition-transform group-hover:translate-x-1">→</span>
+            </Link>
           </div>
         </section>
       </main>
