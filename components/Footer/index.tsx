@@ -4,124 +4,49 @@ export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="relative bg-ink text-ivory overflow-hidden">
-      {/* Background texture */}
-      <div className="absolute inset-0 pointer-events-none">
-        <img
-          src="/footer.png"
-          alt=""
-          className="w-full h-full object-cover opacity-40"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/40" />
-      </div>
-
-      {/* Content */}
-      <div className="relative">
-        {/* Newsletter */}
-        <div className="border-b border-ivory/10">
-          <div className="max-w-7xl mx-auto px-5 md:px-6 py-12 md:py-20">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
-              <div className="md:col-span-5">
-                <p className="text-[10px] uppercase tracking-[0.3em] text-ivory/50 mb-4 md:mb-6">
-                  Newsletter
-                </p>
-                <h3 className="font-serif text-xl md:text-3xl text-ivory leading-tight mb-4 md:mb-6 max-w-sm">
-                  Occasional notes from the studio.
-                </h3>
-                <p className="text-ivory/70 text-sm font-light max-w-sm">
-                  New pieces, process, and studio updates. No noise.
-                </p>
-              </div>
-
-              <div className="md:col-span-7 flex items-end">
-                <form className="w-full flex flex-col md:flex-row gap-4 md:gap-6 md:items-end">
-                  <div className="flex-1">
-                    <label className="block text-[10px] uppercase tracking-[0.3em] text-ivory/50 mb-3">
-                      Email
-                    </label>
-                    <input
-                      type="email"
-                      placeholder="your@email.com"
-                      className="w-full bg-transparent border-b border-ivory/20 focus:border-ivory transition-colors py-3 text-ivory font-light placeholder:text-ivory/40 focus:outline-none"
-                    />
-                  </div>
-                  <button
-                    type="submit"
-                    className="group inline-flex items-center gap-3 text-[11px] tracking-[0.25em] uppercase text-ivory hover:text-taupe transition whitespace-nowrap md:pb-3"
-                  >
-                    <span className="border-b border-ivory/40 pb-1 group-hover:border-taupe transition">
-                      Subscribe
-                    </span>
-                    <span className="group-hover:translate-x-1 transition-transform">→</span>
-                  </button>
-                </form>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Middle — Links */}
-        <div className="max-w-7xl mx-auto px-5 md:px-6 py-12 md:py-20">
-          <div className="grid grid-cols-2 md:grid-cols-12 gap-8 md:gap-12">
-            {/* Brand */}
-            <div className="col-span-2 md:col-span-5">
-              <Link href="/" className="font-serif text-2xl md:text-3xl text-ivory tracking-wide">
-                AINO
-              </Link>
-              <p className="text-ivory/60 text-sm font-light mt-4 max-w-xs">
-                Sculptural ceramics shaped by hand in Croatia. Each piece is
-                fired in a small studio kiln — no two are alike.
-              </p>
-            </div>
-
-            {/* Shop */}
-            <div className="md:col-span-2">
-              <p className="text-[10px] uppercase tracking-[0.3em] text-ivory/50 mb-4 md:mb-6">
-                Shop
-              </p>
-              <ul className="space-y-3">
-                <li><Link href="/works" className="text-sm text-ivory/70 hover:text-ivory transition font-light">All works</Link></li>
-                <li><Link href="/works?filter=vases" className="text-sm text-ivory/70 hover:text-ivory transition font-light">Vases</Link></li>
-                <li><Link href="/works?filter=objects" className="text-sm text-ivory/70 hover:text-ivory transition font-light">Objects</Link></li>
-              </ul>
-            </div>
-
-            {/* Studio */}
-            <div className="md:col-span-2">
-              <p className="text-[10px] uppercase tracking-[0.3em] text-ivory/50 mb-4 md:mb-6">
-                Studio
-              </p>
-              <ul className="space-y-3">
-                <li><Link href="/studio" className="text-sm text-ivory/70 hover:text-ivory transition font-light">About</Link></li>
-                <li><Link href="/studio#process" className="text-sm text-ivory/70 hover:text-ivory transition font-light">Process</Link></li>
-                <li><Link href="/journal" className="text-sm text-ivory/70 hover:text-ivory transition font-light">Journal</Link></li>
-              </ul>
-            </div>
-
-            {/* Connect */}
-            <div className="col-span-2 md:col-span-3">
-              <p className="text-[10px] uppercase tracking-[0.3em] text-ivory/50 mb-4 md:mb-6">
-                Connect
-              </p>
-              <ul className="space-y-3">
-                <li><Link href="/for-designers" className="text-sm text-ivory/70 hover:text-ivory transition font-light">For Designers</Link></li>
-                <li><Link href="/contact" className="text-sm text-ivory/70 hover:text-ivory transition font-light">Contact</Link></li>
-                <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-sm text-ivory/70 hover:text-ivory transition font-light">Instagram</a></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom — Legal */}
-        <div className="border-t border-ivory/10">
-          <div className="max-w-7xl mx-auto px-5 md:px-6 py-6 md:py-8 flex flex-col md:flex-row items-center justify-between gap-3 md:gap-4">
-            <p className="text-[11px] text-ivory/50 font-light">
-              © {year} AINO Studio. All rights reserved.
+    <footer className="bg-ink text-ivory">
+      <div className="mx-auto max-w-[1152px] px-5 py-14 md:px-8 md:py-16">
+        <div className="grid grid-cols-2 gap-10 md:grid-cols-12">
+          <div className="col-span-2 md:col-span-5">
+            <Link href="/" className="font-serif text-2xl tracking-[0.14em] text-ivory md:text-3xl">
+              AINO
+            </Link>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed font-light text-ivory/60">
+              Sculptural ceramics shaped by hand in Osijek, Croatia.
             </p>
-            <div className="flex items-center gap-6">
-              <Link href="/privacy" className="text-[11px] text-ivory/50 hover:text-ivory/80 transition font-light">Privacy</Link>
-              <Link href="/terms" className="text-[11px] text-ivory/50 hover:text-ivory/80 transition font-light">Terms</Link>
-            </div>
+            <a
+              href="mailto:1studio.aino@gmail.com"
+              className="mt-6 inline-block text-sm font-light text-ivory/80 underline-offset-4 hover:underline"
+            >
+              1studio.aino@gmail.com
+            </a>
+          </div>
+
+          <div className="md:col-span-2 md:col-start-7">
+            <p className="mb-4 text-[10px] tracking-[0.3em] text-ivory/45 uppercase">Shop</p>
+            <ul className="space-y-3">
+              <li><Link href="/works" className="text-sm font-light text-ivory/70 transition hover:text-ivory">Works</Link></li>
+              <li><Link href="/custom" className="text-sm font-light text-ivory/70 transition hover:text-ivory">Custom</Link></li>
+              <li><Link href="/shipping" className="text-sm font-light text-ivory/70 transition hover:text-ivory">Shipping</Link></li>
+            </ul>
+          </div>
+
+          <div className="md:col-span-2">
+            <p className="mb-4 text-[10px] tracking-[0.3em] text-ivory/45 uppercase">Studio</p>
+            <ul className="space-y-3">
+              <li><Link href="/studio" className="text-sm font-light text-ivory/70 transition hover:text-ivory">About</Link></li>
+              <li><Link href="/for-designers" className="text-sm font-light text-ivory/70 transition hover:text-ivory">For Designers</Link></li>
+              <li><Link href="/contact" className="text-sm font-light text-ivory/70 transition hover:text-ivory">Contact</Link></li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-col gap-3 border-t border-ivory/10 pt-6 text-[11px] font-light text-ivory/45 md:flex-row md:items-center md:justify-between">
+          <p>© {year} AINO Studio</p>
+          <div className="flex gap-6">
+            <Link href="/shipping" className="transition hover:text-ivory/80">Shipping</Link>
+            <Link href="/privacy" className="transition hover:text-ivory/80">Privacy</Link>
+            <Link href="/terms" className="transition hover:text-ivory/80">Terms</Link>
           </div>
         </div>
       </div>

@@ -2,128 +2,130 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
+import { useCart } from "@/components/CartProvider"
 
-export default function Header() {
+const links = [
+  { href: "/works", label: "Works" },
+  { href: "/studio", label: "Studio" },
+  { href: "/custom", label: "Custom" },
+  { href: "/contact", label: "Contact" },
+  { href: "/for-designers", label: "For Designers" },
+]
+
+export default function Header({ overlay = false, solid = false }: { overlay?: boolean; solid?: boolean }) {
+  const cart = useCart()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const quantity = cart?.totalQuantity ?? 0
+  const light = overlay && !solid && !scrolled && !menuOpen
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20)
-    }
-    window.addEventListener("scroll", handleScroll)
+    const handleScroll = () => setScrolled(window.scrollY > 24)
+    handleScroll()
+    window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
   useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = "hidden"
-    } else {
-      document.body.style.overflow = ""
-    }
+    document.body.style.overflow = menuOpen ? "hidden" : ""
     return () => {
       document.body.style.overflow = ""
     }
   }, [menuOpen])
 
+  const tone = light ? "text-[#F4F0E9] hover:text-white" : "text-ink hover:text-taupe"
+  const bar = light ? "bg-[#F4F0E9]" : "bg-ink"
+
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled
-            ? "backdrop-blur-md bg-ivory/90 py-4 shadow-[0_1px_0_rgba(43,38,32,0.05)]"
-            : "bg-ivory py-6" // <-- OVDJE JE KLJUČNA PROMJENA: umjesto bg-transparent, sada je bg-ivory
+        className={`fixed top-0 right-0 left-0 z-50 transition-all duration-500 ${
+          light
+            ? "bg-transparent py-6"
+            : "bg-ivory/92 py-4 shadow-[0_1px_0_rgba(43,38,32,0.06)] backdrop-blur-md"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-5 md:px-6 flex items-center justify-between">
-          
-          {/* LOGO */}
+        <div className="mx-auto flex max-w-[1152px] items-center justify-between px-5 md:px-8">
           <Link
             href="/"
-            className="font-serif text-xl md:text-2xl tracking-wide text-ink hover:text-taupe transition-colors"
+            className={`font-serif text-xl tracking-[0.18em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 md:text-2xl ${tone}`}
           >
             AINO
           </Link>
 
-          {/* DESKTOP NAVIGACIJA */}
-          <nav className="hidden md:flex items-center gap-10 text-[11px] tracking-[0.2em] uppercase text-ink font-medium">
-            <Link href="/works" className="relative group hover:text-taupe transition-colors">
-              Works
-              <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-taupe transition-all duration-300 group-hover:w-full" />
-            </Link>
-            <Link href="/studio" className="relative group hover:text-taupe transition-colors">
-              Studio
-              <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-taupe transition-all duration-300 group-hover:w-full" />
-            </Link>
-            <Link href="/custom" className="relative group hover:text-taupe transition-colors">
-              Custom
-              <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-taupe transition-all duration-300 group-hover:w-full" />
-            </Link>
-            <Link href="/contact" className="relative group hover:text-taupe transition-colors">
-              Contact
-              <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-taupe transition-all duration-300 group-hover:w-full" />
-            </Link>
-            <Link href="/for-designers" className="relative group hover:text-taupe transition-colors">
-              For Designers
-              <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-taupe transition-all duration-300 group-hover:w-full" />
-            </Link>
+          <nav className={`hidden items-center gap-8 font-sans text-[11px] font-medium uppercase tracking-[0.2em] md:flex ${light ? "text-[#F4F0E9]" : "text-ink"}`} aria-label="Primary">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`group relative transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 ${tone}`}
+              >
+                {link.label}
+                <span className={`absolute -bottom-1 left-0 h-px w-0 transition-all duration-300 group-hover:w-full ${light ? "bg-[#F4F0E9]" : "bg-taupe"}`} />
+              </Link>
+            ))}
           </nav>
 
-          {/* DESNA STRANA */}
-          <div className="flex items-center gap-6 text-[11px] tracking-[0.2em] uppercase text-ink font-medium">
-            <button className="hover:text-taupe transition-colors">
-              Cart (0)
-            </button>
+          <div className={`flex items-center gap-6 font-sans text-[11px] font-medium uppercase tracking-[0.2em] ${light ? "text-[#F4F0E9]" : "text-ink"}`}>
+            {quantity > 0 && cart?.checkoutUrl ? (
+              <a href={cart.checkoutUrl} className={`transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 ${tone}`}>
+                Cart ({quantity})
+              </a>
+            ) : null}
 
             <button
+              type="button"
               onClick={() => setMenuOpen(true)}
-              className="md:hidden flex flex-col gap-1.5 w-6 group"
+              className="group flex w-6 flex-col gap-1.5 md:hidden"
               aria-label="Open menu"
+              aria-expanded={menuOpen}
             >
-              <span className="block w-full h-[1px] bg-ink group-hover:bg-taupe transition-colors" />
-              <span className="block w-full h-[1px] bg-ink group-hover:bg-taupe transition-colors" />
+              <span className={`block h-px w-full transition-colors ${bar}`} />
+              <span className={`block h-px w-full transition-colors ${bar}`} />
+              <span className={`block h-px w-full transition-colors ${bar}`} />
             </button>
           </div>
         </div>
       </header>
 
-      {/* MOBILE MENU */}
       <div
-        className={`md:hidden fixed inset-0 z-[60] bg-ivory transition-all duration-500 ${
-          menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        className={`fixed inset-0 z-[60] bg-ivory transition-opacity duration-500 md:hidden ${
+          menuOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
         }`}
+        hidden={!menuOpen}
       >
-        <div className="flex flex-col h-full">
+        <div className="flex h-full flex-col">
           <div className="flex items-center justify-between px-5 py-6">
-            <Link
-              href="/"
-              onClick={() => setMenuOpen(false)}
-              className="font-serif text-xl text-ink tracking-wide"
-            >
+            <Link href="/" onClick={() => setMenuOpen(false)} className="font-serif text-xl tracking-[0.18em] text-ink">
               AINO
             </Link>
             <button
+              type="button"
               onClick={() => setMenuOpen(false)}
-              className="text-ink text-3xl leading-none hover:text-taupe transition-colors"
+              className="text-3xl leading-none text-ink transition-colors hover:text-taupe"
               aria-label="Close menu"
             >
               ×
             </button>
           </div>
 
-          <nav className="flex-1 flex flex-col items-center justify-center gap-8 px-6">
-            <Link href="/works" onClick={() => setMenuOpen(false)} className="font-serif text-4xl text-ink hover:text-taupe transition-colors">Works</Link>
-            <Link href="/studio" onClick={() => setMenuOpen(false)} className="font-serif text-4xl text-ink hover:text-taupe transition-colors">Studio</Link>
-            <Link href="/custom" onClick={() => setMenuOpen(false)} className="font-serif text-4xl text-ink hover:text-taupe transition-colors">Custom</Link>
-            <Link href="/contact" onClick={() => setMenuOpen(false)} className="font-serif text-4xl text-ink hover:text-taupe transition-colors">Contact</Link>
-            <Link href="/for-designers" onClick={() => setMenuOpen(false)} className="font-serif text-4xl text-ink hover:text-taupe transition-colors">For Designers</Link>
+          <nav className="flex flex-1 flex-col items-center justify-center gap-8 px-6" aria-label="Mobile">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                className="font-serif text-4xl text-ink transition-colors hover:text-taupe focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-taupe"
+              >
+                {link.label}
+              </Link>
+            ))}
+            {quantity > 0 && cart?.checkoutUrl ? (
+              <a href={cart.checkoutUrl} className="font-serif text-4xl text-ink">
+                Cart ({quantity})
+              </a>
+            ) : null}
           </nav>
-
-          <div className="px-5 py-8 text-center border-t border-ink/5">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-stone">
-              AINO Studio © {new Date().getFullYear()}
-            </p>
-          </div>
         </div>
       </div>
     </>

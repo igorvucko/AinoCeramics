@@ -1,69 +1,36 @@
 "use client"
 
 import { useLayoutEffect, useState } from "react"
-import { usePathname } from "next/navigation"
 
 export default function PageLoader() {
-  const pathname = usePathname()
-  const [loading, setLoading] = useState(true)
-  const [visible, setVisible] = useState(true)
+  const [phase, setPhase] = useState<"hidden" | "in" | "out">("hidden")
 
   useLayoutEffect(() => {
-    // Reset — loader je odmah vidljiv
-    setLoading(true)
-    setVisible(true)
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (reduce || sessionStorage.getItem("aino-intro") === "1") return
 
-    // Kratka pauza, pa počinje fade-out
-    const fadeTimer = setTimeout(() => {
-      setLoading(false)
-    }, 600)
+    sessionStorage.setItem("aino-intro", "1")
+    setPhase("in")
 
-    // Nakon fade-outa, potpuno ukloni iz DOM-a
-    const removeTimer = setTimeout(() => {
-      setVisible(false)
-    }, 1100)
+    const fadeTimer = setTimeout(() => setPhase("out"), 520)
+    const hideTimer = setTimeout(() => setPhase("hidden"), 900)
 
     return () => {
       clearTimeout(fadeTimer)
-      clearTimeout(removeTimer)
+      clearTimeout(hideTimer)
     }
-  }, [pathname])
+  }, [])
 
-  if (!visible) return null
+  if (phase === "hidden") return null
 
   return (
     <div
-      className={`fixed inset-0 z-[100] bg-ivory flex items-center justify-center transition-opacity duration-500 ${
-        loading ? "opacity-100" : "opacity-0 pointer-events-none"
+      className={`fixed inset-0 z-[100] flex items-center justify-center bg-ivory transition-opacity duration-300 ${
+        phase === "in" ? "opacity-100" : "pointer-events-none opacity-0"
       }`}
+      aria-hidden="true"
     >
-      <div className="flex flex-col items-center gap-8">
-        <div className="animate-spin-slow text-ink">
-          <svg
-            width="60"
-            height="72"
-            viewBox="0 0 100 120"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M35 10 C35 5, 65 5, 65 10 L68 25 C75 40, 80 55, 75 75 C70 95, 60 105, 50 110 C40 105, 30 95, 25 75 C20 55, 25 40, 32 25 Z"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              fill="none"
-            />
-            <path
-              d="M40 10 L40 5 M60 10 L60 5"
-              stroke="currentColor"
-              strokeWidth="1.5"
-            />
-          </svg>
-        </div>
-
-        <p className="text-[10px] uppercase tracking-[0.4em] text-stone">
-          AINO Studio
-        </p>
-      </div>
+      <p className="font-serif text-2xl tracking-[0.28em] text-ink">AINO</p>
     </div>
   )
 }

@@ -1,12 +1,14 @@
 import type { Metadata } from "next"
 import { Cormorant_Garamond, Inter } from "next/font/google"
 import Footer from "@/components/Footer"
-import "./globals.css"
 import PageLoader from "@/components/PageLoader"
+import CartProvider from "@/components/CartProvider"
+import "./globals.css"
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
   variable: "--font-serif",
   display: "swap",
 })
@@ -18,9 +20,18 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: "AINO Studio — Sculptural Ceramics",
+  title: {
+    default: "AINO Studio — Sculptural Ceramics",
+    template: "%s — AINO Studio",
+  },
   description:
-    "Handmade sculptural vases and ceramic objects by academic sculptor Marija Josipović.",
+    "Handmade sculptural ceramics by academic sculptor Marija Josipović, shaped in a small studio in Croatia.",
+  openGraph: {
+    title: "AINO Studio — Sculptural Ceramics",
+    description:
+      "One-of-a-kind ceramic works by Marija Josipović. Shaped by hand in Croatia.",
+    type: "website",
+  },
 }
 
 export default function RootLayout({
@@ -31,9 +42,11 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
       <body className="bg-ivory text-ink antialiased">
-        <PageLoader />
-        {children}
-        <Footer />
+        <CartProvider>
+          <PageLoader />
+          {children}
+          <Footer />
+        </CartProvider>
       </body>
     </html>
   )

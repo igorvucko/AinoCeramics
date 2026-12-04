@@ -1,4 +1,5 @@
 import Header from "@/components/Header"
+import Image from "next/image"
 import Link from "next/link"
 
 export const metadata = {
@@ -12,198 +13,128 @@ export default function StudioPage() {
     <>
       <Header />
       <main className="bg-ivory">
-        {/* HERO */}
-        <section className="pt-32 md:pt-40 pb-20 md:pb-28">
-          <div className="max-w-7xl mx-auto px-6">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
-              
-              {/* Lijeva slika */}
-              <div className="lg:col-span-6 relative">
-                <div className="group relative aspect-[4/5] lg:aspect-[5/6] overflow-hidden bg-beige">
-                  <img
-                    src="/studiohero.png"
-                    alt="Sculptural ceramic bowl with dried botanicals"
-                    className="w-full h-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105"
-                  />
-                  <div className="absolute top-6 left-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                    <p className="text-[10px] uppercase tracking-[0.3em] text-ivory/90">
-                      The Studio · 2025
-                    </p>
-                  </div>
-                </div>
-              </div>
+        <section className="pt-32 pb-20 md:pt-40 md:pb-28">
+          <div className="mx-auto grid max-w-[1152px] items-center gap-10 px-5 md:px-8 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-6">
+              <Image
+                src="/studiohero.png"
+                alt="Sculptural ceramic bowl with dried botanicals"
+                width={3712}
+                height={4608}
+                priority
+                sizes="(max-width: 1024px) 100vw, 540px"
+                className="h-auto w-full"
+                style={{ width: "100%", height: "auto" }}
+              />
+            </div>
 
-              {/* Desni tekst */}
-              <div className="lg:col-span-5 lg:col-start-8">
-                <div className="flex items-center gap-4 mb-8">
-                  <span className="w-10 h-px bg-taupe" />
-                  <p className="text-[10px] uppercase tracking-[0.3em] text-stone">
-                    The Studio
-                  </p>
-                </div>
-                <h1 className="text-ink font-serif text-5xl md:text-6xl lg:text-7xl font-light leading-[1.05] mb-8">
-                  Marija<br />
-                  Josipović
-                </h1>
-                <p className="text-stone text-base md:text-lg leading-relaxed font-light max-w-md">
-                  Visual artist and sculptor based in Osijek, Croatia. Working
-                  primarily with clay, she develops forms through an intuitive
-                  dialogue between making and experimentation.
-                </p>
+            <div className="lg:col-span-5 lg:col-start-8">
+              <div className="mb-8 flex items-center gap-4">
+                <span className="h-px w-10 bg-taupe" />
+                <p className="text-[10px] tracking-[0.3em] text-stone uppercase">The Studio</p>
               </div>
+              <h1 className="mb-8 font-serif text-5xl leading-[1.05] font-light text-ink md:text-6xl lg:text-7xl">
+                Marija<br />
+                Josipović
+              </h1>
+              <p className="max-w-md text-base leading-relaxed font-light text-stone md:text-lg">
+                Visual artist and sculptor based in Osijek, Croatia. Founder of Studio Aino.
+              </p>
             </div>
           </div>
         </section>
 
-        {/* BIO */}
         <section className="border-t border-ink/10">
-          <div className="max-w-7xl mx-auto px-6 py-20 md:py-28">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-              
-              {/* Lijevo — Činjenice */}
-              <div className="lg:col-span-2">
-                <div className="flex items-center gap-3 mb-10">
-                  <span className="w-6 h-px bg-taupe" />
-                  <p className="text-[10px] uppercase tracking-[0.3em] text-stone">
-                    01 / Biography
-                  </p>
-                </div>
-                <dl className="space-y-8">
-                  <FactRow label="Born" value="1997, Vinkovci, Croatia" />
-                  <FactRow label="Based in" value="Osijek, Croatia" />
-                  <FactRow
-                    label="Education"
-                    value="School of Applied Arts and Design, Osijek (2017) · Academy of Arts and Culture, Osijek — MA in Visual Arts, Sculpture (2023)"
-                  />
-                  <FactRow
-                    label="Practice"
-                    value="Sculpture, ceramics, installation"
-                  />
-                </dl>
+          <div className="mx-auto grid max-w-[1152px] grid-cols-1 gap-14 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-7">
+              <div className="mb-10 flex items-center gap-3">
+                <span className="h-px w-6 bg-taupe" />
+                <p className="text-[10px] tracking-[0.3em] text-stone uppercase">The practice</p>
               </div>
 
-              {/* Sredina — Bio tekst */}
-              <div className="lg:col-span-6 lg:col-start-4">
-                <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-ink font-light leading-[1.15] mb-10">
-                  Rooted in material,<br />
-                  open to change.
-                </h2>
-                <div className="space-y-6 text-stone text-base md:text-lg leading-relaxed font-light max-w-2xl">
-                  <p>
-                    Marija Josipović graduated from the School of Applied Arts
-                    and Design in Osijek in 2017, specializing in Sculpture
-                    Design, and earned her Master's degree in Visual Arts,
-                    Sculpture Department, from the Academy of Arts and Culture
-                    in Osijek in 2023.
-                  </p>
-                  <p>
-                    Her practice explores the relationship between material,
-                    form, and space. Through processes of repetition,
-                    transformation, and modular construction, she investigates
-                    how objects can shift between functional and sculptural
-                    roles — creating systems that remain open to change and
-                    reinterpretation.
-                  </p>
-                </div>
-              </div>
+              <h2 className="mb-10 max-w-xl font-serif text-3xl leading-[1.15] font-light text-ink md:text-4xl lg:text-5xl">
+                Form, function,<br />
+                and play.
+              </h2>
 
-              {/* Desno — Slika s overlay tekstom */}
-              <div className="lg:col-span-3 lg:col-start-10">
-                <div className="group relative aspect-[3/4] overflow-hidden bg-beige">
-                  <img
-                    src="/tradition.png"
-                    alt="Close-up of ceramic texture"
-                    className="w-full h-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-ink/20 to-transparent" />
-                  <div className="absolute top-6 left-6">
-                    <p className="text-[10px] uppercase tracking-[0.3em] text-ivory/90 leading-relaxed">
-                      Tradition<br />
-                      meets<br />
-                      experiment.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* MILESTONES */}
-        <section className="border-t border-ink/10">
-          <div className="max-w-7xl mx-auto px-6 py-20 md:py-28">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-              
-              {/* Lijevo — Naslov (sticky) */}
-              <div className="lg:col-span-3 lg:sticky lg:top-32 lg:self-start">
-                <div className="flex items-center gap-3 mb-8">
-                  <span className="w-6 h-px bg-taupe" />
-                  <p className="text-[10px] uppercase tracking-[0.3em] text-stone">
-                    02 / Education & Exhibitions
-                  </p>
-                </div>
-                <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-ink font-light leading-[1.1] mb-8">
-                  Selected<br />
-                  milestones
-                </h2>
-                <p className="text-stone text-sm leading-relaxed font-light max-w-xs">
-                  A selection of exhibitions, awards, and academic achievements
-                  that shaped my practice and journey.
+              <div className="max-w-2xl space-y-7 text-base leading-[1.85] font-light text-stone md:text-lg">
+                <p>
+                  Studio Aino emerged as a continuation of my personal exploration of sculptural form and its relationship to function. At the core of my artistic practice lies the concept of modularity, through which I explore the possibilities of reshaping and combining sculptural elements. The objects I create exist at the intersection of sculpture and functional design, with an emphasis on interaction and play.
+                </p>
+                <p>
+                  I am a visual artist based in Osijek, Croatia, and the founder of Studio Aino. In 2023, I graduated in Visual Arts, specialising in Sculpture, from the Academy of Arts and Culture in Osijek. I have presented my work in 14 group exhibitions and one solo exhibition, and I am a member of the Croatian Association of Artists (HDLU).
                 </p>
               </div>
 
-              {/* Sredina — Lista */}
-              <div className="lg:col-span-6 lg:col-start-5">
-                <ul className="divide-y divide-ink/10">
-                  <MilestoneRow year="2025" text="15th Croatian Sculpture Triennial, Museum of Contemporary Art, Zagreb" />
-                  <MilestoneRow year="2025" text="Finalist, 16th Two Keramik Memorial, Croatian Triennial of Medal Art and Small-Scale Sculpture" />
-                  <MilestoneRow year="2024" text="Pre/Formations, curated by The Rose Collective, Pogon Jedinstvo, Zagreb" />
-                  <MilestoneRow year="2023" text="Objects of Trauma, Gallery Knifer, Osijek" />
-                  <MilestoneRow year="2022" text="Tenk Servis, Gallery Knifer, Osijek" />
-                  <MilestoneRow year="2021" text="Movie Outside, Academy of Arts and Culture, Osijek" />
-                  <MilestoneRow year="2021" text="The Course and Character of the River, Gallery Knifer, Osijek" />
-                  <MilestoneRow year="2021" text="One to Us, Gallery of Fine Arts, Vinkovci" />
-                  <MilestoneRow year="2020" text="5th Film Round Festival, Student Films Category, Cinema Urania, Osijek" />
-                  <MilestoneRow year="2020" text="5th Amtsalon, Gallery Siva and AKC Medika, Zagreb" />
+              <div className="mt-12 max-w-2xl border-t border-ink/10 pt-8">
+                <p className="mb-5 text-[10px] tracking-[0.3em] text-stone uppercase">Selected awards</p>
+                <ul className="space-y-4">
+                  <li className="grid gap-1 sm:grid-cols-[5.5rem_1fr] sm:gap-6">
+                    <span className="text-[11px] text-stone">2023</span>
+                    <span className="text-sm leading-relaxed font-light text-ink">
+                      First Ivan Kožarić Award for Young Artists, Museum of Contemporary Art, Zagreb
+                    </span>
+                  </li>
+                  <li className="grid gap-1 sm:grid-cols-[5.5rem_1fr] sm:gap-6">
+                    <span className="text-[11px] text-stone">2025</span>
+                    <span className="text-sm leading-relaxed font-light text-ink">
+                      Ujević Foundry Award, 15th Croatian Sculpture Triennial, Museum of Contemporary Art, Zagreb
+                    </span>
+                  </li>
                 </ul>
               </div>
+            </div>
 
-              {/* Desno — Slika */}
-              <div className="lg:col-span-3 lg:col-start-11">
-                <div className="group relative aspect-[4/5] overflow-hidden bg-beige">
-                  <img
-                    src="/mileston.png"
-                    alt="Sculptural ceramic vase"
-                    className="w-full h-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105"
-                  />
-                </div>
-                <div className="mt-6 space-y-1">
-                  <p className="text-[10px] uppercase tracking-[0.3em] text-stone">Ceramics</p>
-                  <p className="text-[10px] uppercase tracking-[0.3em] text-stone">Sculpture</p>
-                  <p className="text-[10px] uppercase tracking-[0.3em] text-stone">Installation</p>
-                </div>
-              </div>
+            <div className="lg:col-span-4 lg:col-start-9">
+              <Image
+                src="/tradition.png"
+                alt="Close-up of ceramic texture"
+                width={3712}
+                height={4608}
+                sizes="(max-width: 1024px) 100vw, 360px"
+                className="h-auto w-full"
+                style={{ width: "100%", height: "auto" }}
+              />
             </div>
           </div>
         </section>
 
-        {/* CTA */}
         <section className="border-t border-ink/10">
-          <div className="max-w-4xl mx-auto px-6 py-24 md:py-32 text-center">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-stone mb-8">
-              Commissions & Collaborations
-            </p>
-            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-ink font-light leading-tight mb-10 max-w-2xl mx-auto">
+          <div className="mx-auto max-w-[1152px] px-5 py-20 md:px-8 md:py-28">
+            <div className="mb-8 flex items-center gap-3">
+              <span className="h-px w-6 bg-taupe" />
+              <p className="text-[10px] tracking-[0.3em] text-stone uppercase">Exhibitions</p>
+            </div>
+            <h2 className="mb-10 font-serif text-3xl leading-[1.1] font-light text-ink md:text-4xl">
+              Selected milestones
+            </h2>
+            <ul className="max-w-3xl divide-y divide-ink/10">
+              <MilestoneRow year="2025" text="15th Croatian Sculpture Triennial, Museum of Contemporary Art, Zagreb" />
+              <MilestoneRow year="2025" text="Finalist, 16th Two Keramik Memorial, Croatian Triennial of Medal Art and Small-Scale Sculpture" />
+              <MilestoneRow year="2024" text="Pre/Formations, curated by The Rose Collective, Pogon Jedinstvo, Zagreb" />
+              <MilestoneRow year="2023" text="Objects of Trauma, Gallery Knifer, Osijek" />
+              <MilestoneRow year="2022" text="Tenk Servis, Gallery Knifer, Osijek" />
+              <MilestoneRow year="2021" text="Movie Outside, Academy of Arts and Culture, Osijek" />
+              <MilestoneRow year="2021" text="The Course and Character of the River, Gallery Knifer, Osijek" />
+              <MilestoneRow year="2021" text="One to Us, Gallery of Fine Arts, Vinkovci" />
+              <MilestoneRow year="2020" text="5th Film Round Festival, Student Films Category, Cinema Urania, Osijek" />
+              <MilestoneRow year="2020" text="5th Amtsalon, Gallery Siva and AKC Medika, Zagreb" />
+            </ul>
+          </div>
+        </section>
+
+        <section className="border-t border-ink/10">
+          <div className="mx-auto max-w-3xl px-6 py-24 text-center md:py-32">
+            <p className="mb-8 text-[10px] tracking-[0.3em] text-stone uppercase">Commissions & Collaborations</p>
+            <h2 className="mx-auto mb-10 max-w-2xl font-serif text-3xl leading-tight font-light text-ink md:text-4xl lg:text-5xl">
               For custom pieces, project enquiries, and collaborations.
             </h2>
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-3 text-[11px] tracking-[0.25em] uppercase text-ink hover:text-taupe transition"
+              className="group inline-flex items-center gap-3 text-[11px] tracking-[0.25em] text-ink uppercase transition hover:text-taupe"
             >
-              <span className="border-b border-ink/40 pb-1 group-hover:border-taupe transition">
-                Get in touch
-              </span>
-              <span className="group-hover:translate-x-1 transition-transform">→</span>
+              <span className="border-b border-ink/40 pb-1 transition group-hover:border-taupe">Get in touch</span>
+              <span className="transition-transform group-hover:translate-x-1">→</span>
             </Link>
           </div>
         </section>
@@ -212,27 +143,11 @@ export default function StudioPage() {
   )
 }
 
-/* SUB-COMPONENTE */
-function FactRow({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <dt className="text-[10px] uppercase tracking-[0.25em] text-stone/70 mb-2">
-        {label}
-      </dt>
-      <dd className="text-ink text-sm font-light leading-relaxed">{value}</dd>
-    </div>
-  )
-}
-
 function MilestoneRow({ year, text }: { year: string; text: string }) {
   return (
-    <li className="grid grid-cols-12 gap-6 py-4 group">
-      <span className="col-span-2 text-[11px] text-stone font-light group-hover:text-taupe transition">
-        {year}
-      </span>
-      <span className="col-span-10 text-ink text-sm font-light leading-relaxed">
-        {text}
-      </span>
+    <li className="grid grid-cols-12 gap-6 py-4">
+      <span className="col-span-3 text-[11px] font-light text-stone sm:col-span-2">{year}</span>
+      <span className="col-span-9 text-sm leading-relaxed font-light text-ink sm:col-span-10">{text}</span>
     </li>
   )
 }

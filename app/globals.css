@@ -1,19 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  /* Colors — točno kao na referentnoj slici */
-  --color-ivory: #FAF7F2; /* topla krem pozadina */
-  --color-beige: #EDE6DA; /* bež za sekcije */
-  --color-taupe: #A89880; /* taupe akcent */
-  --color-stone: #7A6F65; /* sivkasto smeđa za body tekst */
-  --color-ink: #2B2620; /* tamno smeđa/ink za naslove i tamnu traku */
+  --color-ivory: #FAF7F2;
+  --color-beige: #EDE6DA;
+  --color-taupe: #A89880;
+  --color-stone: #7A6F65;
+  --color-ink: #2B2620;
 
-  /* Typography */
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
 }
 
-/* Base */
 html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
@@ -24,41 +21,41 @@ body {
   background-color: var(--color-ivory);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.7;
   margin: 0;
   padding: 0;
 }
 
-/* Headings — Cormorant, lagani */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-serif);
-  font-weight: 300;
-  letter-spacing: -0.01em;
-  color: var(--color-ink);
-  margin: 0;
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    margin: 0;
+  }
+
+  h1 {
+    font-size: clamp(2.75rem, 5vw, 4.5rem);
+    line-height: 0.96;
+  }
+
+  h2 {
+    font-size: clamp(2.15rem, 3.6vw, 3.4rem);
+    line-height: 1.08;
+  }
 }
 
-h1 {
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  line-height: 1.05;
-}
-
-h2 {
-  font-size: clamp(2rem, 3.5vw, 3rem);
-  line-height: 1.1;
-}
-
-/* Eyebrow / uppercase labels */
 .text-eyebrow {
   font-family: var(--font-sans);
-  font-size: 0.6875rem; /* 11px */
+  font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.3em;
-  font-weight: 400;
+  letter-spacing: 0.22em;
+  font-weight: 500;
   color: var(--color-stone);
 }
 
-/* Slow zoom za hero */
 @keyframes slowZoom {
   from { transform: scale(1); }
   to { transform: scale(1.08); }
@@ -68,20 +65,18 @@ h2 {
   animation: slowZoom 20s ease-in-out infinite alternate;
 }
 
-/* Selection */
 ::selection {
   background-color: var(--color-beige);
   color: var(--color-ink);
 }
 
-/* Buttons */
 .btn-primary {
   display: inline-block;
   background-color: var(--color-ink);
   color: var(--color-ivory);
   padding: 0.875rem 2rem;
-  font-size: 0.6875rem;
-  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   transition: all 0.3s ease;
   border: 1px solid var(--color-ink);
@@ -97,8 +92,8 @@ h2 {
   background-color: transparent;
   color: var(--color-ivory);
   padding: 0.875rem 2rem;
-  font-size: 0.6875rem;
-  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   border: 1px solid rgba(250, 247, 242, 0.5);
   transition: all 0.3s ease;
@@ -110,16 +105,106 @@ h2 {
   border-color: var(--color-ivory);
 }
 
-/* Page loader — slow rotation */
 @keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .animate-spin-slow {
   animation: spin-slow 2.5s linear infinite;
+}
+
+.loader-circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.loader-circle-top {
+  animation: join-top 1.8s ease-in-out infinite;
+}
+
+.loader-circle-mid {
+  animation: join-mid 1.8s ease-in-out infinite;
+}
+
+.loader-circle-bot {
+  animation: join-bot 1.8s ease-in-out infinite;
+}
+
+@keyframes join-top {
+  0%, 100% { transform: translateY(0); }
+  45%, 55% { transform: translateY(46px); }
+}
+
+@keyframes join-mid {
+  0%, 100% { transform: translateY(0); }
+  45%, 55% { transform: translateY(0); }
+}
+
+@keyframes join-bot {
+  0%, 100% { transform: translateY(0); }
+  45%, 55% { transform: translateY(-46px); }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-copy > * {
+  animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-copy > *:nth-child(1) { animation-delay: 0.08s; }
+.hero-copy > *:nth-child(2) { animation-delay: 0.18s; }
+.hero-copy > *:nth-child(3) { animation-delay: 0.3s; }
+.hero-copy > *:nth-child(4) { animation-delay: 0.42s; }
+
+.hero-plate {
+  animation: hero-rise 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.work-card {
+  animation: hero-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.work-card:nth-child(2) { animation-delay: 0.12s; }
+.work-card:nth-child(3) { animation-delay: 0.24s; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .hero-copy > *,
+  .hero-plate,
+  .work-card,
+  .loader-circle-top,
+  .loader-circle-mid,
+  .loader-circle-bot,
+  .animate-slow-zoom,
+  .animate-spin-slow {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

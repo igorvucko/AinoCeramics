@@ -4,6 +4,7 @@ import { Resend } from "resend"
 import { customInquirySchema } from "@/lib/schemas/custom-inquiry-schema"
 
 const resend = new Resend(process.env.RESEND_API_KEY)
+const STUDIO_EMAIL = "1studio.aino@gmail.com"
 
 export async function submitCustomInquiry(prevState: any, formData: FormData) {
   const rawData = {
@@ -26,8 +27,8 @@ export async function submitCustomInquiry(prevState: any, formData: FormData) {
 
   try {
     await resend.emails.send({
-      from: "AINO Studio <inquiries@ainoceramics.com>",
-      to: "marija@ainoceramics.com",
+      from: "AINO Studio <onboarding@resend.dev>",
+      to: STUDIO_EMAIL,
       replyTo: validated.data.email,
       subject: `Custom Commission — ${validated.data.name}`,
       text: `
