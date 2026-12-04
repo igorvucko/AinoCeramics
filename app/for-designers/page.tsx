@@ -19,20 +19,18 @@ export default function ForDesignersPage() {
               For interior designers and architects.
             </h1>
             <p className="mt-6 max-w-md leading-[1.8] font-light text-stone">
-              AINO works with a small number of studios on residential and
-              hospitality projects. Write with the room, the number of pieces,
-              and the timing you have in mind.
+              AINO collaborates with a small number of studios on residential and hospitality projects. Each project is discussed individually, before anything is made.
             </p>
           </div>
-          <Image
-            src="/fordesigners34.jpg"
-            alt="Sculptural ceramic objects"
-            width={768}
-            height={1365}
-            sizes="(max-width: 768px) 100vw, 480px"
-            className="h-auto w-full"
-            style={{ width: "100%", height: "auto" }}
-          />
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden">
+            <Image
+              src="/fordesigners34.jpg"
+              alt="Sculptural ceramic object"
+              fill
+              sizes="(max-width: 768px) 100vw, 420px"
+              className="object-cover object-center"
+            />
+          </div>
         </section>
 
         <section className="border-t border-ink/10">

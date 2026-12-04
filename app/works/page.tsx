@@ -21,7 +21,7 @@ export default async function WorksPage() {
             <p className="mb-6 text-[10px] tracking-[0.3em] text-stone uppercase">The collection</p>
             <h1 className="mb-6 font-serif text-4xl leading-[1.05] font-light text-ink md:text-6xl">All works</h1>
             <p className="max-w-md leading-relaxed font-light text-stone">
-              Each piece is shaped by hand in a small studio in Croatia. No two are alike.
+              Each work is shaped by hand in the Osijek studio. No two are alike.
             </p>
           </div>
 
