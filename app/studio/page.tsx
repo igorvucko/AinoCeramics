@@ -100,44 +100,26 @@ export default function StudioPage() {
         </section>
 
         <section className="border-t border-ink/10">
-          <div className="mx-auto grid max-w-[1152px] grid-cols-1 gap-12 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:sticky lg:top-32 lg:col-span-4 lg:self-start">
-              <div className="mb-8 flex items-center gap-3">
-                <span className="h-px w-6 bg-taupe" />
-                <p className="text-[10px] tracking-[0.3em] text-stone uppercase">Exhibitions</p>
-              </div>
-              <h2 className="mb-8 font-serif text-3xl leading-[1.1] font-light text-ink md:text-4xl lg:text-5xl">
-                Selected<br />
-                milestones
-              </h2>
-              <p className="max-w-xs text-sm leading-relaxed font-light text-stone">
-                A selection of exhibitions that shaped the practice.
-              </p>
+          <div className="mx-auto max-w-[1152px] px-5 py-20 md:px-8 md:py-28">
+            <div className="mb-8 flex items-center gap-3">
+              <span className="h-px w-6 bg-taupe" />
+              <p className="text-[10px] tracking-[0.3em] text-stone uppercase">Exhibitions</p>
             </div>
-
-            <div className="lg:col-span-8">
-              <ul className="divide-y divide-ink/10">
-                <MilestoneRow year="2025" text="15th Croatian Sculpture Triennial, Museum of Contemporary Art, Zagreb" />
-                <MilestoneRow year="2025" text="Finalist, 16th Two Keramik Memorial, Croatian Triennial of Medal Art and Small-Scale Sculpture" />
-                <MilestoneRow year="2024" text="Pre/Formations, curated by The Rose Collective, Pogon Jedinstvo, Zagreb" />
-                <MilestoneRow year="2023" text="Objects of Trauma, Gallery Knifer, Osijek" />
-                <MilestoneRow year="2022" text="Tenk Servis, Gallery Knifer, Osijek" />
-                <MilestoneRow year="2021" text="Movie Outside, Academy of Arts and Culture, Osijek" />
-                <MilestoneRow year="2021" text="The Course and Character of the River, Gallery Knifer, Osijek" />
-                <MilestoneRow year="2021" text="One to Us, Gallery of Fine Arts, Vinkovci" />
-                <MilestoneRow year="2020" text="5th Film Round Festival, Student Films Category, Cinema Urania, Osijek" />
-                <MilestoneRow year="2020" text="5th Amtsalon, Gallery Siva and AKC Medika, Zagreb" />
-              </ul>
-              <Image
-                src="/mileston.png"
-                alt="Sculptural ceramic vase"
-                width={3584}
-                height={4800}
-                sizes="(max-width: 1024px) 100vw, 720px"
-                className="mt-12 h-auto w-full"
-                style={{ width: "100%", height: "auto" }}
-              />
-            </div>
+            <h2 className="mb-10 font-serif text-3xl leading-[1.1] font-light text-ink md:text-4xl">
+              Selected milestones
+            </h2>
+            <ul className="max-w-3xl divide-y divide-ink/10">
+              <MilestoneRow year="2025" text="15th Croatian Sculpture Triennial, Museum of Contemporary Art, Zagreb" />
+              <MilestoneRow year="2025" text="Finalist, 16th Two Keramik Memorial, Croatian Triennial of Medal Art and Small-Scale Sculpture" />
+              <MilestoneRow year="2024" text="Pre/Formations, curated by The Rose Collective, Pogon Jedinstvo, Zagreb" />
+              <MilestoneRow year="2023" text="Objects of Trauma, Gallery Knifer, Osijek" />
+              <MilestoneRow year="2022" text="Tenk Servis, Gallery Knifer, Osijek" />
+              <MilestoneRow year="2021" text="Movie Outside, Academy of Arts and Culture, Osijek" />
+              <MilestoneRow year="2021" text="The Course and Character of the River, Gallery Knifer, Osijek" />
+              <MilestoneRow year="2021" text="One to Us, Gallery of Fine Arts, Vinkovci" />
+              <MilestoneRow year="2020" text="5th Film Round Festival, Student Films Category, Cinema Urania, Osijek" />
+              <MilestoneRow year="2020" text="5th Amtsalon, Gallery Siva and AKC Medika, Zagreb" />
+            </ul>
           </div>
         </section>
 
