@@ -10,7 +10,7 @@ const intents = {
   note: {
     eyebrow: "Write to the studio",
     label: "Message",
-    intro: "For a piece in the collection, a commission, or a question about the work. Marija reads every message.",
+    intro: "For a piece in the collection, a commission, or a question about the work. Every note is answered.",
   },
   commission: {
     eyebrow: "A commission",
