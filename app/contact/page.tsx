@@ -17,7 +17,7 @@ export default function ContactPage() {
             A note is enough.
           </h1>
           <p className="mb-4 max-w-md text-base leading-relaxed font-light text-stone">
-            For a piece in the collection, a commission, or a question about the work. Marija reads every message.
+            For a piece in the collection, a commission, or a question about the work. Every note is answered.
           </p>
           <a href="mailto:1studio.aino@gmail.com" className="mb-16 inline-block text-sm font-light text-ink underline-offset-4 hover:underline">
             1studio.aino@gmail.com
