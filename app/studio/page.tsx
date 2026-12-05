@@ -16,15 +16,10 @@ export default function StudioPage() {
         <section className="pt-32 pb-20 md:pt-40 md:pb-28">
           <div className="mx-auto grid max-w-[1152px] items-center gap-10 px-5 md:px-8 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-6">
-              <Image
-                src="/studiohero.png"
-                alt="Sculptural ceramic bowl with dried botanicals"
-                width={3712}
-                height={4608}
-                priority
-                sizes="(max-width: 1024px) 100vw, 540px"
+              <img
+                src="/artist.jpg"
+                alt="Marija Josipović"
                 className="h-auto w-full"
-                style={{ width: "100%", height: "auto" }}
               />
             </div>
 
